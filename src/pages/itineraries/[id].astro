@@ -1,0 +1,157 @@
+---
+import Base from "../../layouts/Base.astro";
+import BookingButtons from "../../components/BookingButtons.astro";
+import DestinationCard from "../../components/DestinationCard.astro";
+import { itineraries } from "../../data/itineraries.js";
+import { getDestination } from "../../data/destinations.js";
+import { withBase } from "../../lib/site.js";
+import { commonsResize, srcSet } from "../../lib/img.js";
+
+export function getStaticPaths() {
+  return itineraries.map((itin) => ({ params: { id: itin.id }, props: { itin } }));
+}
+
+const { itin } = Astro.props;
+const heroDest = getDestination(itin.heroDestId);
+const hero = heroDest.images[itin.heroImageIndex || 0] || heroDest.images[0];
+const tripDests = itin.destIds.map((id) => getDestination(id)).filter(Boolean);
+
+// A destination-shaped object so BookingButtons can build gateway flight + hotel links.
+const gateway = {
+  name: itin.title,
+  flightDest: itin.gatewayAirport,
+  hotelQuery: itin.hotelQuery,
+  nearestAirport: itin.gatewayName,
+  experiencesQuery: `${itin.region} tours`,
+};
+---
+
+<Base title={itin.title} description={itin.summary} image={commonsResize(hero.url, 1200)} solidNav={false}>
+  <article class="itin">
+    <header class="detail-hero">
+      <div class="detail-hero__media">
+        <img
+          src={commonsResize(hero.url, 1600)}
+          srcset={srcSet(hero.url, [768, 1200, 1600, 2000])}
+          sizes="100vw"
+          alt={hero.alt}
+          width="2000"
+          height="1125"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="detail-hero__scrim"></div>
+      <div class="wrap detail-hero__inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href={withBase("/")}>Wildbound</a>
+          <span aria-hidden="true">/</span>
+          <a href={withBase("/#itineraries")}>Trip ideas</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{itin.title}</span>
+        </nav>
+        <h1 class="detail-hero__title">{itin.title}</h1>
+        <ul class="itin-meta">
+          <li><strong>{itin.days}</strong> days</li>
+          <li>{itin.region}</li>
+          <li>Best: {itin.bestTime}</li>
+          <li>{itin.pace}</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="wrap itin-body">
+      <div class="itin-main">
+        <p class="detail-lede reveal">{itin.summary}</p>
+
+        <section class="timeline reveal" aria-label="Day by day outline">
+          <h2 class="detail-subhead">Day by day</h2>
+          <ol class="timeline__list">
+            {itin.outline.map((d) => (
+              <li class="timeline__item">
+                <span class="timeline__day">Day {d.day}</span>
+                <div class="timeline__content">
+                  <h3>{d.title}</h3>
+                  <p>{d.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+
+      <aside class="detail-aside">
+        <div class="aside-card book reveal">
+          <h2 class="aside-card__title">Make it real</h2>
+          <p class="book__lede">Start with flights into {itin.gatewayName} and a base for the first nights.</p>
+          <BookingButtons dest={gateway} showOrigin={true} />
+        </div>
+      </aside>
+    </div>
+
+    <section class="section trip-dests">
+      <div class="wrap">
+        <header class="more__head reveal">
+          <p class="eyebrow">On this trip</p>
+          <h2 class="more__title">Places you will see</h2>
+        </header>
+        <div class="more__grid">
+          {tripDests.map((d) => (<div class="reveal"><DestinationCard dest={d} /></div>))}
+        </div>
+        <p class="trip-back reveal"><a class="btn btn-ghost" href={withBase("/#itineraries")}>All trip ideas</a></p>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .detail-hero { position: relative; min-height: min(68vh, 640px); display: flex; align-items: flex-end; overflow: hidden; background: var(--color-forest-deep); }
+  .detail-hero__media { position: absolute; inset: 0; }
+  .detail-hero__media img { width: 100%; height: 100%; object-fit: cover; }
+  .detail-hero__scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,21,16,0.85) 0%, rgba(15,21,16,0.2) 50%, rgba(15,21,16,0.4) 100%); }
+  .detail-hero__inner { position: relative; z-index: 2; color: #fff; padding-bottom: clamp(2rem, 5vw, 3.5rem); padding-top: 7rem; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.85rem; color: rgba(255,255,255,0.78); margin-bottom: 1.1rem; }
+  .crumbs a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  .crumbs a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .detail-hero__title { font-size: var(--text-display); line-height: 1.0; color: #fff; text-shadow: 0 2px 40px rgba(15,21,16,0.5); max-width: 18ch; }
+  .itin-meta { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; list-style: none; padding: 0; margin: 1.2rem 0 0; }
+  .itin-meta li { font-size: 0.95rem; color: rgba(255,255,255,0.9); position: relative; }
+  .itin-meta li strong { font-size: 1.1rem; color: #fff; }
+
+  .itin-body { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 4vw, 3.5rem); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .detail-lede { font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem); line-height: 1.7; font-family: var(--font-serif); font-weight: 380; color: var(--color-ink); }
+  .detail-subhead { font-size: var(--text-h3); margin: 2.5rem 0 1.5rem; }
+
+  .timeline__list { list-style: none; margin: 0; padding: 0; }
+  .timeline__item { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; padding-bottom: 1.75rem; position: relative; }
+  .timeline__item::before { content: ""; position: absolute; left: 0; top: 2.2rem; bottom: 0; width: 2px; background: var(--color-line); transform: translateX(0.5rem); }
+  .timeline__item:last-child::before { display: none; }
+  .timeline__day {
+    position: relative; z-index: 1;
+    align-self: start;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--color-forest); color: var(--color-bone);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+    padding: 0.3rem 0.6rem; border-radius: var(--radius-pill); white-space: nowrap;
+    min-width: 4.4rem;
+  }
+  .timeline__content h3 { font-size: 1.2rem; margin-bottom: 0.25rem; }
+  .timeline__content p { color: var(--color-ink-soft); line-height: 1.6; }
+
+  .detail-aside { display: flex; flex-direction: column; gap: 1.25rem; }
+  .aside-card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-card); padding: 1.5rem; box-shadow: var(--shadow-card); }
+  .aside-card__title { font-size: 1.2rem; margin-bottom: 0.6rem; }
+  .book__lede { font-size: 0.92rem; color: var(--color-ink-soft); line-height: 1.55; margin-bottom: 1rem; }
+
+  .trip-dests { background: var(--color-bone-deep); }
+  .more__head { margin-bottom: 2rem; }
+  .more__title { font-size: var(--text-h2); margin-top: 0.4rem; }
+  .more__grid { display: grid; grid-template-columns: 1fr; gap: clamp(1.25rem, 2.5vw, 2rem); }
+  .trip-back { margin-top: 2.5rem; text-align: center; }
+
+  @media (min-width: 640px) { .more__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 960px) {
+    .itin-body { grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr); }
+    .detail-aside { position: sticky; top: 5.5rem; align-self: start; }
+  }
+</style>

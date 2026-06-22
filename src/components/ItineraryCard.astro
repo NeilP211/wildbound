@@ -1,0 +1,97 @@
+---
+import { withBase } from "../lib/site.js";
+import { commonsResize, srcSet } from "../lib/img.js";
+import { getDestination } from "../data/destinations.js";
+
+const { itin } = Astro.props;
+const heroDest = getDestination(itin.heroDestId);
+const hero = heroDest ? (heroDest.images[itin.heroImageIndex || 0] || heroDest.images[0]) : null;
+const href = withBase(`/itineraries/${itin.id}`);
+---
+
+<a class="card itin-card" href={href}>
+  <div class="card-media itin-card__media">
+    {hero && (
+      <img
+        src={commonsResize(hero.url, 900)}
+        srcset={srcSet(hero.url, [400, 600, 900, 1200])}
+        sizes="(min-width: 900px) 33vw, 100vw"
+        alt={hero.alt}
+        width="900"
+        height="600"
+        loading="lazy"
+        decoding="async"
+      />
+    )}
+    <div class="itin-card__overlay">
+      <span class="itin-card__days">{itin.days} days</span>
+      <span class="itin-card__region">{itin.region}</span>
+    </div>
+  </div>
+  <div class="itin-card__body">
+    <h3 class="itin-card__title">{itin.title}</h3>
+    <p class="itin-card__summary">{itin.summary}</p>
+    <span class="itin-card__link">
+      See the day-by-day
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </div>
+</a>
+
+<style>
+  .itin-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; height: 100%; }
+  .itin-card__media { aspect-ratio: 16 / 10; }
+  .itin-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-out-soft); }
+  .itin-card:hover .itin-card__media img { transform: scale(1.06); }
+  .itin-card__overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.85rem;
+    z-index: 2;
+  }
+  .itin-card__overlay span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(24, 33, 26, 0.55);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-pill);
+    padding: 0.3rem 0.7rem;
+  }
+  .itin-card__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 21, 16, 0.5), transparent 45%);
+    z-index: 1;
+  }
+  .itin-card__body { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.2rem 1.3rem 1.35rem; flex: 1; }
+  .itin-card__title { font-size: var(--text-h3); line-height: 1.15; }
+  .itin-card__summary {
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+  .itin-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-terracotta-deep);
+    margin-top: 0.2rem;
+  }
+  .itin-card:hover .itin-card__link svg { transform: translateX(3px); }
+  .itin-card__link svg { transition: transform 0.3s var(--ease-out-soft); }
+</style>

@@ -1,0 +1,199 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import DestinationCard from "../components/DestinationCard.astro";
+import RegionSection from "../components/RegionSection.astro";
+import ItineraryCard from "../components/ItineraryCard.astro";
+import { destinations, featured, REGION_ORDER, getByRegion, getDestination } from "../data/destinations.js";
+import { itineraries } from "../data/itineraries.js";
+import { ORIGINS, DEFAULT_ORIGIN } from "../lib/origins.js";
+import { withBase } from "../lib/site.js";
+
+const heroDest = getDestination("lauterbrunnen");
+const heroImg = heroDest.images[0];
+---
+
+<Base solidNav={false}>
+  <Hero
+    image={heroImg.url}
+    alt={heroImg.alt}
+    eyebrow="Wildbound . Nature travel"
+    title="Go where the map runs out of roads."
+    subtitle="A field guide to the planet's most breathtaking wild places, and the simplest way to plan the trip there."
+    primary={{ label: "Explore destinations", href: "#featured" }}
+    secondary={{ label: "How planning works", href: "#plan" }}
+    credit={`Hero: Lauterbrunnen, Switzerland. Photo: ${heroImg.credit}`}
+  />
+
+  <!-- Featured -->
+  <section class="section featured" id="featured" aria-labelledby="featured-h">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="eyebrow">Featured</p>
+        <h2 class="section__title" id="featured-h">Six places to start dreaming</h2>
+        <p class="section__lede">
+          A shortlist of the showstoppers: the views that empty your camera roll and
+          rearrange your plans. Every one is a tap away from flights and a bed.
+        </p>
+      </header>
+
+      <div class="featured-grid">
+        {featured.map((dest, i) => (
+          <div class:list={["reveal", { "featured-grid__lead": i === 0 }]} style={`--reveal-delay:${Math.min(i, 4) * 80}ms`}>
+            <DestinationCard dest={dest} feature={i === 0} eager={i === 0} />
+          </div>
+        ))}
+      </div>
+
+      <p class="featured-all reveal">
+        <a class="btn btn-ghost" href="#regions">See all {destinations.length} destinations</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Plan a trip -->
+  <section class="plan" id="plan" aria-labelledby="plan-h">
+    <div class="wrap plan__inner">
+      <div class="plan__intro reveal">
+        <p class="eyebrow plan__eyebrow">The planning hub</p>
+        <h2 class="plan__title" id="plan-h">Plan it in two clicks, not twenty tabs</h2>
+        <p class="plan__text">
+          Wildbound does not sell flights or hotels and never sees your searches.
+          Each destination simply hands you pre-filled links: set your home airport
+          once and every "Find flights" button opens Google Flights for the right
+          route. Hotels open a Booking.com or Airbnb search for the exact valley,
+          coast or canyon you are reading about.
+        </p>
+        <label class="plan__origin">
+          <span>Your home airport</span>
+          <select class="nav-origin" data-origin-select aria-label="Your departure airport">
+            {ORIGINS.map((o) => (
+              <option value={o.code} selected={o.code === DEFAULT_ORIGIN}>{o.code} - {o.city}</option>
+            ))}
+          </select>
+        </label>
+        <p class="plan__hint">Saved on your device. Currently flying from <strong data-origin-label>{DEFAULT_ORIGIN}</strong>.</p>
+      </div>
+      <ol class="plan__steps reveal">
+        <li><span class="plan__num">1</span><div><h3>Pick a place</h3><p>Open any destination for the story, the best season and a photo gallery.</p></div></li>
+        <li><span class="plan__num">2</span><div><h3>Set your airport</h3><p>Choose your nearest origin from the menu so flight links know where you start.</p></div></li>
+        <li><span class="plan__num">3</span><div><h3>Open a real search</h3><p>Hit Find flights or Find hotels to land in a live, pre-filled booking search.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Regions -->
+  <div id="regions">
+    <div class="wrap region-intro reveal">
+      <p class="eyebrow">Every corner of the wild</p>
+      <h2 class="section__title">Explore by region</h2>
+    </div>
+    {REGION_ORDER.map((region) => (
+      <RegionSection region={region} dests={getByRegion(region)} />
+    ))}
+  </div>
+
+  <!-- Itineraries -->
+  <section class="section itins" id="itineraries" aria-labelledby="itins-h">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="eyebrow">Trip ideas</p>
+        <h2 class="section__title" id="itins-h">Ready-made adventures</h2>
+        <p class="section__lede">
+          Five routes we would book tomorrow, each with a day-by-day outline and the
+          links to make them real. Treat them as a starting line, not a script.
+        </p>
+      </header>
+      <div class="itins-grid">
+        {itineraries.map((itin, i) => (
+          <div class="reveal" style={`--reveal-delay:${Math.min(i, 4) * 80}ms`}>
+            <ItineraryCard itin={itin} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section { padding-block: clamp(3.5rem, 8vw, 7rem); }
+  .section__head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+  .section__title { font-size: var(--text-h1); margin-top: 0.7rem; }
+  .section__lede { margin-top: 1.1rem; font-size: 1.1rem; line-height: 1.7; color: var(--color-ink-soft); max-width: 42rem; }
+
+  .featured { padding-top: clamp(3.5rem, 8vw, 6rem); }
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .featured-all { margin-top: 2.5rem; text-align: center; }
+
+  @media (min-width: 720px) {
+    .featured-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1040px) {
+    .featured-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; }
+    .featured-grid__lead { grid-column: span 2; grid-row: span 2; }
+  }
+
+  /* Plan band */
+  .plan {
+    background: var(--color-forest);
+    color: var(--color-bone);
+  }
+  .plan__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+    align-items: center;
+  }
+  .plan__eyebrow { color: var(--color-clay); }
+  .plan__title { color: var(--color-bone); font-size: var(--text-h1); margin-top: 0.7rem; max-width: 16ch; }
+  .plan__text { margin-top: 1.2rem; color: rgba(245, 241, 232, 0.82); line-height: 1.75; max-width: 46ch; }
+  .plan__origin {
+    margin-top: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245, 241, 232, 0.7);
+  }
+  .plan__hint { margin-top: 0.8rem; font-size: 0.88rem; color: rgba(245, 241, 232, 0.65); }
+  .plan__hint strong { color: var(--color-bone); }
+  .plan__steps { list-style: none; display: flex; flex-direction: column; gap: 1.4rem; margin: 0; padding: 0; }
+  .plan__steps li { display: flex; gap: 1rem; align-items: flex-start; }
+  .plan__num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 241, 232, 0.35);
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--color-clay);
+  }
+  .plan__steps h3 { color: var(--color-bone); font-size: 1.15rem; }
+  .plan__steps p { color: rgba(245, 241, 232, 0.72); font-size: 0.95rem; margin-top: 0.2rem; line-height: 1.55; }
+
+  .region-intro { padding-top: clamp(3rem, 7vw, 5rem); max-width: 46rem; }
+
+  .itins { background: var(--color-bone-deep); }
+  .itins-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  @media (min-width: 640px) { .itins-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .itins-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  @media (min-width: 900px) {
+    .plan__inner { grid-template-columns: 1.1fr 0.9fr; }
+  }
+</style>

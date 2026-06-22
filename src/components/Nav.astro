@@ -1,0 +1,170 @@
+---
+import { withBase } from "../lib/site.js";
+import { ORIGINS, DEFAULT_ORIGIN } from "../lib/origins.js";
+
+const { solid = false, active = "" } = Astro.props;
+const home = withBase("/");
+const links = [
+  { label: "Destinations", href: `${home}#regions`, key: "destinations" },
+  { label: "Trip Ideas", href: `${home}#itineraries`, key: "itineraries" },
+  { label: "About", href: `${home}#about`, key: "about" },
+];
+---
+
+<header class="nav" data-solid={solid ? "true" : "false"} data-scrolled="false">
+  <div class="wrap nav-inner">
+    <a class="brand" href={home} aria-label="Wildbound home">
+      <svg class="brand-mark" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 21c0-6 0-9 0-9m0 0c0-3 2.6-6.5 7-7-.2 4.6-3 7.3-7 7zm0 0C12 9 9.4 5.6 5 5.1 5.2 9.7 8 12.4 12 12z"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="brand-word">Wildbound</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      {links.map((l) => (
+        <a class="nav-link" href={l.href} aria-current={active === l.key ? "page" : undefined}>{l.label}</a>
+      ))}
+    </nav>
+
+    <div class="nav-right">
+      <label class="origin-field">
+        <span class="origin-from">From</span>
+        <select class="nav-origin" data-origin-select aria-label="Your departure airport">
+          {ORIGINS.map((o) => (
+            <option value={o.code} selected={o.code === DEFAULT_ORIGIN}>{o.code} - {o.city}</option>
+          ))}
+        </select>
+      </label>
+      <a class="btn btn-accent btn-sm nav-cta" href={`${home}#featured`}>Explore</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    {links.map((l) => (<a class="mobile-link" href={l.href}>{l.label}</a>))}
+    <a class="mobile-link mobile-cta" href={`${home}#featured`}>Explore destinations</a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    border-bottom: 1px solid transparent;
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark { flex: none; }
+  .nav-links {
+    display: none;
+    gap: 2rem;
+    align-items: center;
+  }
+  .nav-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .nav-right { display: flex; align-items: center; gap: 0.7rem; }
+  .origin-field { display: none; align-items: center; gap: 0.45rem; }
+  .origin-from {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .nav[data-scrolled="false"]:not([data-solid="true"]) .origin-from { color: rgba(251, 249, 243, 0.85); }
+  .nav-cta { display: none; }
+
+  /* Mobile menu toggle */
+  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  .nav-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.3s var(--ease-out-soft), opacity 0.2s;
+  }
+  .nav[data-scrolled="false"]:not([data-solid="true"]) .nav-toggle { color: #fbf9f3; }
+  .nav[data-scrolled="true"] .nav-toggle,
+  .nav[data-solid="true"] .nav-toggle { color: var(--color-ink); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.5rem var(--spacing-gutter) 1.25rem;
+    background: rgba(245, 241, 232, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .mobile-link {
+    padding: 0.85rem 0.25rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .mobile-link:last-child { border-bottom: 0; }
+  .mobile-cta { color: var(--color-terracotta-deep); font-weight: 700; }
+
+  @media (min-width: 880px) {
+    .nav-links { display: flex; }
+    .origin-field { display: inline-flex; }
+    .nav-cta { display: inline-flex; }
+    .nav-toggle { display: none; }
+    .mobile-menu { display: none !important; }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector(".nav-toggle");
+  const menu = document.getElementById("mobile-menu");
+  if (toggle && menu) {
+    const setOpen = (open) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      menu.hidden = !open;
+    };
+    toggle.addEventListener("click", () => {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  }
+</script>

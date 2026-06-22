@@ -1,0 +1,144 @@
+---
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { SITE, withBase } from "../lib/site.js";
+
+const {
+  title,
+  description = SITE.description,
+  image,
+  solidNav = false,
+  activeNav = "",
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} - ${SITE.tagline}`;
+const ogImage = image || "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Half_Dome_with_Eastern_Yosemite_Valley.jpg/1600px-Half_Dome_with_Eastern_Yosemite_Valley.jpg";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1f241d" />
+    <meta name="color-scheme" content="light" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Nav solid={solidNav} active={activeNav} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <style is:global>
+      .skip-link {
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 100;
+        transform: translateY(-150%);
+        background: var(--color-forest);
+        color: var(--color-bone);
+        padding: 0.6rem 1rem;
+        border-radius: var(--radius-pill);
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: transform 0.2s var(--ease-out-soft);
+      }
+      .skip-link:focus { transform: translateY(0); }
+    </style>
+
+    <!-- Global behavior: scroll-reveal, sticky-nav background, live booking links -->
+    <script>
+      import {
+        ORIGINS,
+        DEFAULT_ORIGIN,
+        ORIGIN_STORAGE_KEY,
+      } from "../lib/origins.js";
+      import { flightUrl, skyscannerUrl } from "../lib/bookingLinks.js";
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // ---- Scroll reveal -----------------------------------------------------
+      const revealEls = document.querySelectorAll(".reveal");
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      }
+
+      // ---- Sticky nav background --------------------------------------------
+      const nav = document.querySelector(".nav");
+      if (nav && nav.getAttribute("data-solid") !== "true") {
+        const onScroll = () => {
+          nav.setAttribute("data-scrolled", window.scrollY > 28 ? "true" : "false");
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+      }
+
+      // ---- Live booking links (origin selector) -----------------------------
+      const validCodes = new Set(ORIGINS.map((o) => o.code));
+      let origin = DEFAULT_ORIGIN;
+      try {
+        const saved = localStorage.getItem(ORIGIN_STORAGE_KEY);
+        if (saved && validCodes.has(saved)) origin = saved;
+      } catch (e) { /* storage blocked, use default */ }
+
+      function applyOrigin(code) {
+        origin = code;
+        document.querySelectorAll("[data-flight][data-dest]").forEach((a) => {
+          a.setAttribute("href", flightUrl(code, a.getAttribute("data-dest")));
+        });
+        document.querySelectorAll("[data-skyscanner][data-dest]").forEach((a) => {
+          a.setAttribute("href", skyscannerUrl(code, a.getAttribute("data-dest")));
+        });
+        document.querySelectorAll("[data-origin-select]").forEach((sel) => {
+          if (sel.value !== code) sel.value = code;
+        });
+        document.querySelectorAll("[data-origin-label]").forEach((el) => {
+          el.textContent = code;
+        });
+      }
+
+      document.querySelectorAll("[data-origin-select]").forEach((sel) => {
+        sel.addEventListener("change", (e) => {
+          const code = e.target.value;
+          if (!validCodes.has(code)) return;
+          try { localStorage.setItem(ORIGIN_STORAGE_KEY, code); } catch (e2) { /* ignore */ }
+          applyOrigin(code);
+        });
+      });
+
+      applyOrigin(origin);
+    </script>
+  </body>
+</html>

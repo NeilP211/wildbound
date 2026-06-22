@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/site.js";
+import { destinations } from "../data/destinations.js";
+// A real photo behind the 404, picked deterministically (no Math.random at build).
+const pick = destinations[7].images[0];
+import { commonsResize } from "../lib/img.js";
+---
+
+<Base title="Lost in the wild" solidNav={false}>
+  <section class="nf">
+    <div class="nf__media"><img src={commonsResize(pick.url, 1600)} alt={pick.alt} /></div>
+    <div class="nf__scrim"></div>
+    <div class="wrap nf__inner">
+      <p class="eyebrow nf__eyebrow">Error 404</p>
+      <h1 class="nf__title">You have wandered off the trail.</h1>
+      <p class="nf__text">This page is not on the map. Let us get you back to somewhere beautiful.</p>
+      <div class="nf__cta">
+        <a class="btn btn-accent" href={withBase("/")}>Back to Wildbound</a>
+        <a class="btn btn-light" href={withBase("/#regions")}>Browse destinations</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { position: relative; min-height: 86vh; display: flex; align-items: center; overflow: hidden; background: var(--color-forest-deep); }
+  .nf__media { position: absolute; inset: 0; }
+  .nf__media img { width: 100%; height: 100%; object-fit: cover; }
+  .nf__scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,21,16,0.8), rgba(15,21,16,0.4)); }
+  .nf__inner { position: relative; z-index: 2; color: #fff; padding-top: 6rem; }
+  .nf__eyebrow { color: var(--color-clay); }
+  .nf__title { font-size: var(--text-display); color: #fff; margin-top: 0.8rem; max-width: 16ch; }
+  .nf__text { margin-top: 1.1rem; font-size: 1.2rem; color: rgba(255,255,255,0.9); max-width: 42ch; }
+  .nf__cta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+</style>

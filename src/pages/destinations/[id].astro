@@ -1,0 +1,194 @@
+---
+import Base from "../../layouts/Base.astro";
+import Gallery from "../../components/Gallery.astro";
+import BookingButtons from "../../components/BookingButtons.astro";
+import DestinationCard from "../../components/DestinationCard.astro";
+import { destinations, getByRegion } from "../../data/destinations.js";
+import { withBase } from "../../lib/site.js";
+import { commonsResize, srcSet } from "../../lib/img.js";
+
+export function getStaticPaths() {
+  return destinations.map((dest) => ({ params: { id: dest.id }, props: { dest } }));
+}
+
+const { dest } = Astro.props;
+const hero = dest.images[dest.heroIndex || 0] || dest.images[0];
+const supporting = dest.images.filter((_, i) => i !== (dest.heroIndex || 0));
+const regionMore = getByRegion(dest.region).filter((d) => d.id !== dest.id).slice(0, 3);
+const regionAnchor = withBase(`/#region-${dest.region.toLowerCase().replace(/\s+/g, "-")}`);
+---
+
+<Base title={dest.name} description={dest.blurb} image={commonsResize(hero.url, 1200)} solidNav={false}>
+  <article class="detail">
+    <!-- Hero -->
+    <header class="detail-hero">
+      <div class="detail-hero__media">
+        <img
+          src={commonsResize(hero.url, 1600)}
+          srcset={srcSet(hero.url, [768, 1200, 1600, 2000])}
+          sizes="100vw"
+          alt={hero.alt}
+          width="2000"
+          height="1125"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="detail-hero__scrim"></div>
+      <div class="wrap detail-hero__inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href={withBase("/")}>Wildbound</a>
+          <span aria-hidden="true">/</span>
+          <a href={regionAnchor}>{dest.region}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{dest.name}</span>
+        </nav>
+        <p class="detail-hero__country">{dest.country}</p>
+        <h1 class="detail-hero__title">{dest.name}</h1>
+        <p class="detail-hero__blurb">{dest.blurb}</p>
+      </div>
+    </header>
+
+    <!-- Body -->
+    <div class="wrap detail-body">
+      <div class="detail-main">
+        <p class="detail-lede reveal">{dest.description}</p>
+
+        <section class="detail-highlights reveal" aria-labelledby="hl-h">
+          <h2 class="detail-subhead" id="hl-h">Why go</h2>
+          <ul class="highlights">
+            {dest.highlights.map((h) => (
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="detail-gallery reveal" aria-labelledby="gal-h">
+          <h2 class="detail-subhead" id="gal-h">Through the lens</h2>
+          <Gallery images={supporting} name={dest.name} />
+        </section>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="detail-aside">
+        <div class="aside-card facts reveal">
+          <h2 class="aside-card__title">Know before you go</h2>
+          <dl class="facts__list">
+            <div><dt>Best time</dt><dd>{dest.bestTime}<span class="facts__detail">{dest.bestTimeDetail}</span></dd></div>
+            <div><dt>Getting there</dt><dd>{dest.gettingThere}</dd></div>
+            <div><dt>Nearest airport</dt><dd>{dest.nearestAirport}</dd></div>
+            <div><dt>Difficulty</dt><dd>{dest.difficulty}</dd></div>
+            <div><dt>On the map</dt><dd><a class="facts__map" href={dest.mapUrl} target="_blank" rel="noopener noreferrer">{dest.coords.lat.toFixed(3)}, {dest.coords.lng.toFixed(3)} (open map)</a></dd></div>
+          </dl>
+        </div>
+
+        <div class="aside-card book reveal">
+          <h2 class="aside-card__title">Plan this trip</h2>
+          <BookingButtons dest={dest} showOrigin={true} />
+        </div>
+      </aside>
+    </div>
+
+    <!-- Attribution -->
+    <div class="wrap detail-credits">
+      <h2 class="detail-credits__head">Photography</h2>
+      <ul class="credits-list">
+        {dest.images.map((im) => (
+          <li>
+            <a href={im.sourcePage} target="_blank" rel="noopener noreferrer">{im.credit}</a>
+            <span class="credits-license">{im.license}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="detail-credits__note">All photos are freely licensed by their authors via Wikimedia Commons.</p>
+    </div>
+
+    <!-- More in region -->
+    {regionMore.length > 0 && (
+      <section class="section more">
+        <div class="wrap">
+          <header class="more__head reveal">
+            <p class="eyebrow">Keep exploring</p>
+            <h2 class="more__title">More in {dest.region}</h2>
+            <a class="more__all" href={regionAnchor}>See the whole region</a>
+          </header>
+          <div class="more__grid">
+            {regionMore.map((d) => (<div class="reveal"><DestinationCard dest={d} /></div>))}
+          </div>
+        </div>
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .detail-hero {
+    position: relative;
+    min-height: min(74vh, 720px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--color-forest-deep);
+  }
+  .detail-hero__media { position: absolute; inset: 0; }
+  .detail-hero__media img { width: 100%; height: 100%; object-fit: cover; }
+  .detail-hero__scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(15,21,16,0.85) 0%, rgba(15,21,16,0.2) 45%, rgba(15,21,16,0.35) 100%);
+  }
+  .detail-hero__inner { position: relative; z-index: 2; color: #fff; padding-bottom: clamp(2rem, 5vw, 4rem); padding-top: 7rem; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.85rem; color: rgba(255,255,255,0.78); margin-bottom: 1.1rem; }
+  .crumbs a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  .crumbs a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .crumbs [aria-current="page"] { color: #fff; }
+  .detail-hero__country { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-clay); }
+  .detail-hero__title { font-size: var(--text-display); line-height: 1.0; margin-top: 0.4rem; color: #fff; text-shadow: 0 2px 40px rgba(15,21,16,0.5); }
+  .detail-hero__blurb { margin-top: 1rem; max-width: 48ch; font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem); color: rgba(255,255,255,0.92); text-shadow: 0 1px 20px rgba(15,21,16,0.6); }
+
+  .detail-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .detail-lede { font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem); line-height: 1.7; color: var(--color-ink); font-family: var(--font-serif); font-weight: 380; }
+  .detail-subhead { font-size: var(--text-h3); margin-bottom: 1.1rem; }
+  .detail-highlights { margin-top: 2.5rem; }
+  .highlights { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.85rem; }
+  .highlights li { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 1.05rem; color: var(--color-ink-soft); }
+  .highlights svg { flex: none; color: var(--color-terracotta); margin-top: 0.15rem; }
+  .detail-gallery { margin-top: 2.75rem; }
+
+  .detail-aside { display: flex; flex-direction: column; gap: 1.25rem; }
+  .aside-card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-card); padding: 1.5rem; box-shadow: var(--shadow-card); }
+  .aside-card__title { font-size: 1.2rem; margin-bottom: 1rem; }
+  .facts__list { margin: 0; display: grid; gap: 1rem; }
+  .facts__list dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.25rem; }
+  .facts__list dd { margin: 0; font-size: 0.96rem; line-height: 1.5; color: var(--color-ink-soft); }
+  .facts__detail { display: block; margin-top: 0.3rem; font-size: 0.88rem; color: var(--color-muted); }
+  .facts__map { color: var(--color-forest); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+  .detail-credits { padding-block: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--color-line); }
+  .detail-credits__head { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 1rem; }
+  .credits-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
+  .credits-list li { display: flex; flex-direction: column; font-size: 0.85rem; }
+  .credits-list a { color: var(--color-ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+  .credits-list a:hover { color: var(--color-terracotta-deep); }
+  .credits-license { font-size: 0.75rem; color: var(--color-muted); }
+  .detail-credits__note { margin-top: 1rem; font-size: 0.85rem; color: var(--color-muted); }
+
+  .more { background: var(--color-bone-deep); }
+  .more__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; margin-bottom: 2rem; }
+  .more__title { font-size: var(--text-h2); margin-top: 0.4rem; width: 100%; }
+  .more__all { color: var(--color-terracotta-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .more__grid { display: grid; grid-template-columns: 1fr; gap: clamp(1.25rem, 2.5vw, 2rem); }
+
+  @media (min-width: 640px) { .more__grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 960px) {
+    .detail-body { grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr); }
+    .detail-aside { position: sticky; top: 5.5rem; align-self: start; }
+  }
+</style>

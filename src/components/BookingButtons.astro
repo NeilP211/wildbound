@@ -1,0 +1,89 @@
+---
+import { buildBookingLinks } from "../lib/bookingLinks.js";
+import { ORIGINS, DEFAULT_ORIGIN } from "../lib/origins.js";
+
+const { dest, showOrigin = false, compact = false } = Astro.props;
+// Initial hrefs built for the default origin; the global script in Base.astro
+// rewrites the flight + skyscanner hrefs live when the traveler picks an origin.
+const links = buildBookingLinks(dest, DEFAULT_ORIGIN);
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<div class:list={["booking", { "booking--compact": compact }]}>
+  {showOrigin && (
+    <label class="booking__origin">
+      <span>Flying from</span>
+      <select class="nav-origin" data-origin-select aria-label="Your departure airport">
+        {ORIGINS.map((o) => (
+          <option value={o.code} selected={o.code === DEFAULT_ORIGIN}>{o.code} - {o.city}</option>
+        ))}
+      </select>
+    </label>
+  )}
+
+  <div class="booking__primary">
+    <a class="btn btn-primary" data-flight data-dest={dest.flightDest} href={links.flights} {...ext}
+       aria-label={`Find flights to ${dest.name} (opens in a new tab)`}>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M21 16.5L14 13V7a2 2 0 10-4 0v6l-7 3.5V18l7-2v3l-2 1.5V22l4-1 4 1v-1.5L13 19v-3l7 2v-1.5z" fill="currentColor" />
+      </svg>
+      Find flights
+    </a>
+    <a class="btn btn-accent" href={links.hotels} {...ext}
+       aria-label={`Find hotels near ${dest.name} on Booking.com (opens in a new tab)`}>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 21V8l9-5 9 5v13M3 21h18M9 21v-6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      Find hotels
+    </a>
+  </div>
+
+  <div class="booking__secondary">
+    <a href={links.airbnb} {...ext} aria-label={`Browse stays on Airbnb near ${dest.name} (opens in a new tab)`}>Stays on Airbnb</a>
+    <span class="dot" aria-hidden="true">&middot;</span>
+    <a data-skyscanner data-dest={dest.flightDest} href={links.skyscanner} {...ext} aria-label={`Compare flights on Skyscanner (opens in a new tab)`}>Compare on Skyscanner</a>
+    <span class="dot" aria-hidden="true">&middot;</span>
+    <a href={links.experiences} {...ext} aria-label={`Find tours and experiences in ${dest.name} (opens in a new tab)`}>Tours &amp; experiences</a>
+  </div>
+
+  {showOrigin && (
+    <p class="booking__note">
+      Flight links open Google Flights pre-filled from <strong data-origin-label>{DEFAULT_ORIGIN}</strong> to {dest.nearestAirport}. We never see your search and take no fee.
+    </p>
+  )}
+</div>
+
+<style>
+  .booking { display: flex; flex-direction: column; gap: 0.9rem; }
+  .booking__origin {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    width: fit-content;
+  }
+  .booking__primary { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .booking--compact .booking__primary .btn { flex: 1; }
+  .booking__secondary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .booking__secondary a {
+    color: var(--color-forest);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-line-strong);
+    font-weight: 500;
+  }
+  .booking__secondary a:hover { text-decoration-color: currentColor; color: var(--color-terracotta-deep); }
+  .dot { color: var(--color-muted); }
+  .booking__note { font-size: 0.85rem; color: var(--color-muted); line-height: 1.5; max-width: 40rem; }
+  .booking__note strong { color: var(--color-ink); font-variant-numeric: tabular-nums; }
+</style>

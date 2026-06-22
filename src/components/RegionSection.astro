@@ -1,0 +1,55 @@
+---
+import DestinationCard from "./DestinationCard.astro";
+import { REGION_META } from "../lib/site.js";
+
+const { region, dests } = Astro.props;
+const meta = REGION_META[region] || { id: region.toLowerCase().replace(/\s+/g, "-"), label: region, blurb: "" };
+---
+
+<section class="region" id={`region-${meta.id}`} aria-labelledby={`region-${meta.id}-h`}>
+  <div class="wrap">
+    <header class="region__head reveal">
+      <p class="eyebrow">{meta.label}</p>
+      <h2 class="region__title" id={`region-${meta.id}-h`}>{meta.blurb}</h2>
+      <p class="region__count">{dests.length} destinations</p>
+    </header>
+    <div class="region__grid">
+      {dests.map((dest, i) => (
+        <div class="reveal" style={`--reveal-delay:${Math.min(i, 3) * 90}ms`}>
+          <DestinationCard dest={dest} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .region { padding-block: clamp(3rem, 7vw, 6rem); }
+  .region__head {
+    max-width: 46rem;
+    margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  }
+  .region__title {
+    font-size: var(--text-h2);
+    margin-top: 0.7rem;
+  }
+  .region__count {
+    margin-top: 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .region__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  @media (min-width: 600px) {
+    .region__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 980px) {
+    .region__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
