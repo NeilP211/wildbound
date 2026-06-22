@@ -2,11 +2,11 @@
 import DestinationCard from "./DestinationCard.astro";
 import { REGION_META } from "../lib/site.js";
 
-const { region, dests } = Astro.props;
+const { region, dests, alt = false } = Astro.props;
 const meta = REGION_META[region] || { id: region.toLowerCase().replace(/\s+/g, "-"), label: region, blurb: "" };
 ---
 
-<section class="region" id={`region-${meta.id}`} aria-labelledby={`region-${meta.id}-h`}>
+<section class:list={["region", { "region--alt": alt }]} id={`region-${meta.id}`} aria-labelledby={`region-${meta.id}-h`}>
   <div class="wrap">
     <header class="region__head reveal">
       <p class="eyebrow">{meta.label}</p>
@@ -25,6 +25,7 @@ const meta = REGION_META[region] || { id: region.toLowerCase().replace(/\s+/g, "
 
 <style>
   .region { padding-block: clamp(3rem, 7vw, 6rem); }
+  .region--alt { background: var(--color-bone-deep); }
   .region__head {
     max-width: 46rem;
     margin-bottom: clamp(1.75rem, 4vw, 3rem);

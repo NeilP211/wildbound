@@ -17,7 +17,7 @@
   /* Ink (near-black charcoal with a faint green cast) */
   --color-ink: #1f241d;
   --color-ink-soft: #444a3f;
-  --color-muted: #767a6c;
+  --color-muted: #5b6052; /* AA-compliant (>=4.5:1) on bone, surface and bone-deep */
 
   /* Greens */
   --color-forest: #2d3b2a;
@@ -26,9 +26,10 @@
   --color-sage: #93a07e;
 
   /* Accent */
-  --color-terracotta: #b25a36;
-  --color-terracotta-deep: #95482a;
-  --color-clay: #cf805c;
+  --color-terracotta: #b25a36;      /* fills/icons only */
+  --color-terracotta-deep: #95482a; /* accent TEXT on light (5.75:1 on bone) */
+  --color-clay: #cf805c;            /* warm accent on dark photos */
+  --color-clay-bright: #edae8c;     /* accent text on the forest band (>=4.5:1) */
 
   /* Lines */
   --color-line: rgba(31, 36, 29, 0.12);
@@ -49,11 +50,11 @@
   --text-h3--line-height: 1.2;
   --text-eyebrow: 0.78rem;
 
-  /* Radii + shadows */
-  --radius-card: 1.1rem;
+  /* Radii + shadows (flatter, more editorial: hairline at rest, lift on hover) */
+  --radius-card: 0.85rem;
   --radius-pill: 999px;
-  --shadow-card: 0 1px 2px rgba(24, 33, 26, 0.04), 0 18px 40px -24px rgba(24, 33, 26, 0.45);
-  --shadow-card-hover: 0 1px 2px rgba(24, 33, 26, 0.05), 0 30px 60px -28px rgba(24, 33, 26, 0.55);
+  --shadow-card: 0 1px 2px rgba(24, 33, 26, 0.05), 0 10px 28px -26px rgba(24, 33, 26, 0.4);
+  --shadow-card-hover: 0 1px 2px rgba(24, 33, 26, 0.06), 0 30px 60px -28px rgba(24, 33, 26, 0.5);
   --shadow-float: 0 20px 50px -20px rgba(24, 33, 26, 0.55);
 
   /* Layout */
@@ -87,12 +88,15 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
-    font-weight: 460;
+    font-weight: 520;
     font-optical-sizing: auto;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.018em;
     color: var(--color-ink);
     text-wrap: balance;
   }
+
+  a, button, select, summary { touch-action: manipulation; }
+  body { -webkit-tap-highlight-color: rgba(178, 90, 54, 0.14); }
 
   p { text-wrap: pretty; }
 
@@ -103,8 +107,10 @@
     color: var(--color-bone);
   }
 
+  /* Adaptive focus ring: currentColor contrasts with its own background on both
+     light surfaces (ink/forest text) and dark ones (bone/white button text). */
   :focus-visible {
-    outline: 2.5px solid var(--color-terracotta);
+    outline: 2.5px solid currentColor;
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -166,6 +172,7 @@
     text-decoration: none;
     border: 1px solid transparent;
     white-space: nowrap;
+    min-height: 2.75rem; /* comfortable touch target */
   }
   .btn:hover { transform: translateY(-2px); }
   .btn:active { transform: translateY(0); }
@@ -198,7 +205,7 @@
   }
   .btn-light:hover { background: rgba(255, 255, 255, 0.24); }
 
-  .btn-sm { padding: 0.5rem 0.95rem; font-size: 0.82rem; }
+  .btn-sm { padding: 0.5rem 0.95rem; font-size: 0.82rem; min-height: 2.3rem; }
 
   /* Chips / tags */
   .chip {
@@ -259,6 +266,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
+}
+/* No-JS / scripting-disabled fallback so content is never stuck invisible. */
+@media (scripting: none) {
+  .reveal { opacity: 1; transform: none; }
 }
 
 /* ============================================================================

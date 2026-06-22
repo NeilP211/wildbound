@@ -17,7 +17,7 @@ const heroImg = heroDest.images[0];
   <Hero
     image={heroImg.file}
     alt={heroImg.alt}
-    eyebrow="Wildbound . Nature travel"
+    eyebrow="Wildbound / Nature travel"
     title="Go where the map runs out of roads."
     subtitle="A field guide to the planet's most breathtaking wild places, and the simplest way to plan the trip there."
     primary={{ label: "Explore destinations", href: "#featured" }}
@@ -66,7 +66,7 @@ const heroImg = heroDest.images[0];
         </p>
         <label class="plan__origin">
           <span>Your home airport</span>
-          <select class="nav-origin" data-origin-select aria-label="Your departure airport">
+          <select class="nav-origin" data-origin-select autocomplete="off" aria-label="Your departure airport">
             {ORIGINS.map((o) => (
               <option value={o.code} selected={o.code === DEFAULT_ORIGIN}>{o.code} - {o.city}</option>
             ))}
@@ -88,8 +88,8 @@ const heroImg = heroDest.images[0];
       <p class="eyebrow">Every corner of the wild</p>
       <h2 class="section__title">Explore by region</h2>
     </div>
-    {REGION_ORDER.map((region) => (
-      <RegionSection region={region} dests={getByRegion(region)} />
+    {REGION_ORDER.map((region, i) => (
+      <RegionSection region={region} dests={getByRegion(region)} alt={i === 1} />
     ))}
   </div>
 
@@ -149,7 +149,7 @@ const heroImg = heroDest.images[0];
     padding-block: clamp(3rem, 7vw, 5.5rem);
     align-items: center;
   }
-  .plan__eyebrow { color: var(--color-clay); }
+  .plan__eyebrow { color: var(--color-clay-bright); }
   .plan__title { color: var(--color-bone); font-size: var(--text-h1); margin-top: 0.7rem; max-width: 16ch; }
   .plan__text { margin-top: 1.2rem; color: rgba(245, 241, 232, 0.82); line-height: 1.75; max-width: 46ch; }
   .plan__origin {
@@ -177,7 +177,7 @@ const heroImg = heroDest.images[0];
     border: 1px solid rgba(245, 241, 232, 0.35);
     font-family: var(--font-serif);
     font-size: 1.1rem;
-    color: var(--color-clay);
+    color: var(--color-clay-bright);
   }
   .plan__steps h3 { color: var(--color-bone); font-size: 1.15rem; }
   .plan__steps p { color: rgba(245, 241, 232, 0.72); font-size: 0.95rem; margin-top: 0.2rem; line-height: 1.55; }

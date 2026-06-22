@@ -13,7 +13,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   {showOrigin && (
     <label class="booking__origin">
       <span>Flying from</span>
-      <select class="nav-origin" data-origin-select aria-label="Your departure airport">
+      <select class="nav-origin" data-origin-select autocomplete="off" aria-label="Your departure airport">
         {ORIGINS.map((o) => (
           <option value={o.code} selected={o.code === DEFAULT_ORIGIN}>{o.code} - {o.city}</option>
         ))}

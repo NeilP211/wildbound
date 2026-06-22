@@ -21,7 +21,13 @@ const FILEPATH = "https://commons.wikimedia.org/wiki/Special:FilePath/";
  */
 export function fileUrl(file, width) {
   if (!file) return "";
-  return `${FILEPATH}${file}?width=${Math.round(width)}`;
+  // Defensive: spaces -> underscores (Commons convention), and bare commas get
+  // encoded so they cannot corrupt a srcset (where comma separates entries).
+  // Filenames in our dataset are already percent-encoded, so this is a no-op for
+  // them and only protects hand-added entries.
+  const safe = String(file).replace(/ /g, "_").replace(/,/g, "%2C");
+  const w = Number.isFinite(width) ? Math.round(width) : 1200;
+  return `${FILEPATH}${safe}?width=${w}`;
 }
 
 /**
@@ -32,5 +38,7 @@ export function fileUrl(file, width) {
  */
 export function srcSet(file, widths = [480, 768, 1080, 1600]) {
   if (!file) return undefined;
-  return widths.map((w) => `${fileUrl(file, w)} ${w}w`).join(", ");
+  const ws = widths.filter((w) => Number.isFinite(w));
+  if (!ws.length) return undefined;
+  return ws.map((w) => `${fileUrl(file, w)} ${w}w`).join(", ");
 }

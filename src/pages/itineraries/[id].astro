@@ -13,6 +13,9 @@ export function getStaticPaths() {
 
 const { itin } = Astro.props;
 const heroDest = getDestination(itin.heroDestId);
+if (!heroDest) {
+  throw new Error(`Itinerary "${itin.id}" references unknown heroDestId "${itin.heroDestId}". Fix the id in src/data/itineraries.js.`);
+}
 const hero = heroDest.images[itin.heroImageIndex || 0] || heroDest.images[0];
 const tripDests = itin.destIds.map((id) => getDestination(id)).filter(Boolean);
 

@@ -95,5 +95,62 @@ Kept **Wildbound**. It is short, evocative, suggests "bound for the wild" and
    BookingButtons, ItineraryCard. Done.
 4. Pages: home, destination details, itinerary details, 404; wired bookingLinks.
    Done. `npm run build` is clean (26 pages).
-5. Polish: animations, a11y, responsive, performance. (see below)
-6. Verify and document: link/image checks, browser pass, README + this file.
+5. Polish: animations, a11y, responsive, performance. Done.
+6. Verify and document: link/image checks, browser pass, README + this file. Done.
+
+## Verification and review (phase 6)
+
+Browser pass (Playwright, desktop 1440 + mobile 390): home, a destination page,
+an itinerary page, the gallery lightbox and the mobile menu were all driven and
+screenshotted. Confirmed:
+- The hero and all sampled images render (see the image note below).
+- Booking links are correct and pre-filled; the origin selector rewrites flight
+  and Skyscanner links live, syncs every selector on the page, and persists the
+  choice to localStorage across navigation.
+- The gallery lightbox opens, pages, shows per-photo credit + license, and traps
+  focus (native dialog); the mobile menu opens, moves focus to the first link,
+  and restores focus to the toggle on Escape.
+- Zero console errors on every page visited.
+
+Image integrity: all 19 x 5 = 95 photos were confirmed to exist on Wikimedia
+Commons via the API (95/95), and `Special:FilePath` rendering was spot-checked
+across destinations (including a percent-encoded filename and the largest, 95 MP,
+source). No broken images.
+
+A self-imposed quirk worth recording: Wikimedia refuses on-the-fly arbitrary-width
+thumbnails through direct `upload.wikimedia.org` URLs for very large originals
+(returns HTTP 400). The fix was to serve every image through
+`commons.wikimedia.org/wiki/Special:FilePath/<file>?width=N`, which generates and
+caches any width. `src/lib/img.js` builds all srcs and srcsets that way.
+
+### Adversarial review pass
+
+Four independent reviewers (web-interface-guidelines, WCAG 2.2 accessibility,
+code correctness, and editorial art-direction) audited the codebase. Findings
+applied:
+- Contrast (AA): darkened `--color-muted` to `#5b6052`; reserved terracotta for
+  fills and used `--color-terracotta-deep` for accent text; added a brighter
+  `--color-clay-bright` for accents on the forest band (the old clay failed AA
+  there). Verified the rest of the palette already passes AA.
+- Focus: switched the focus ring to `currentColor` so it stays visible on both
+  light and dark surfaces (the terracotta ring failed 3:1 on dark buttons).
+- Mobile menu: an author `display:flex` rule was overriding the `[hidden]`
+  attribute; added an explicit `.mobile-menu[hidden] { display:none }`, plus
+  focus-into-menu on open, focus-restore to the toggle on Escape, a guarded
+  Escape handler, and a stateful aria-label.
+- Reveal robustness: split the global script so the scroll-reveal logic is
+  isolated and guarded with try/catch, and added a `@media (scripting: none)`
+  fallback so content is never stuck invisible without JS.
+- Lightbox: aria-live caption, initial focus to the close button, background
+  scroll lock + overscroll containment, and an Escape handler for the legacy
+  non-modal fallback path.
+- Robustness: itinerary pages now throw a clear data error for a bad
+  `heroDestId` instead of crashing; `img.js` defends against bad widths and
+  unencoded commas/spaces in hand-added filenames.
+- Touch targets: buttons now have a 44px min-height and `touch-action`.
+- Editorial polish: heavier display weight, flatter card radius with a hairline
+  rest shadow, a drop-cap on destination ledes, and an alternating region band
+  for vertical rhythm.
+
+Low-value or subjective suggestions were intentionally not applied (e.g. heavy
+layout-cadence changes that would hurt scannability); noted here for the record.

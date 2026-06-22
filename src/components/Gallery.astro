@@ -43,7 +43,7 @@ const { images, name } = Astro.props;
   <dialog class="lightbox" aria-label={`${name} photo viewer`}>
     <figure class="lightbox__fig">
       <img class="lightbox__img" alt="" />
-      <figcaption class="lightbox__cap">
+      <figcaption class="lightbox__cap" aria-live="polite">
         <span class="lightbox__alt"></span>
         <span class="lightbox__credit">
           Photo: <a class="lightbox__credit-link" target="_blank" rel="noopener noreferrer"></a>
@@ -113,6 +113,7 @@ const { images, name } = Astro.props;
     padding: 0;
     color: #fff;
     overflow: visible;
+    overscroll-behavior: contain;
   }
   .lightbox__fig { margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
   .lightbox__img {
@@ -187,18 +188,24 @@ const { images, name } = Astro.props;
       creditLink.setAttribute("href", el.dataset.source || "#");
       counter.textContent = `${i + 1} / ${items.length}`;
     };
+    const closeBtn = dialog.querySelector(".lightbox__close");
     const open = (idx) => {
       i = idx;
       lastFocus = document.activeElement;
       render();
       if (typeof dialog.showModal === "function") dialog.showModal();
       else dialog.setAttribute("open", "");
+      document.body.style.overflow = "hidden"; // lock background scroll
+      if (closeBtn) closeBtn.focus();
     };
     const close = () => {
       if (typeof dialog.close === "function") dialog.close();
       else dialog.removeAttribute("open");
+      document.body.style.overflow = "";
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
+    // Escape in the non-modal fallback path (showModal fires `cancel` natively).
+    dialog.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); close(); } });
     const step = (d) => { i = (i + d + items.length) % items.length; render(); };
 
     items.forEach((el, idx) => el.addEventListener("click", () => open(idx)));
