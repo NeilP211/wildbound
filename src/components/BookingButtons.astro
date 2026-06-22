@@ -13,7 +13,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   {showOrigin && (
     <label class="booking__origin">
       <span>Flying from</span>
-      <select class="nav-origin" data-origin-select autocomplete="off" aria-label="Your departure airport">
+      <select class="select-cine" data-origin-select autocomplete="off" aria-label="Your departure airport">
         {ORIGINS.map((o) => (
           <option value={o.code} selected={o.code === DEFAULT_ORIGIN}>{o.code} - {o.city}</option>
         ))}
@@ -76,14 +76,14 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     font-size: 0.9rem;
   }
   .booking__secondary a {
-    color: var(--color-forest);
+    color: var(--color-clay);
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-color: var(--color-line-strong);
     font-weight: 500;
   }
-  .booking__secondary a:hover { text-decoration-color: currentColor; color: var(--color-terracotta-deep); }
-  .dot { color: var(--color-muted); }
+  .booking__secondary a:hover { text-decoration-color: currentColor; color: var(--color-clay-bright); }
+  .dot { color: var(--color-faint); }
   .booking__note { font-size: 0.85rem; color: var(--color-muted); line-height: 1.5; max-width: 40rem; }
   .booking__note strong { color: var(--color-ink); font-variant-numeric: tabular-nums; }
 </style>

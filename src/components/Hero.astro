@@ -1,16 +1,7 @@
 ---
 import { fileUrl, srcSet } from "../lib/img.js";
 
-const {
-  image,
-  alt,
-  eyebrow,
-  title,
-  subtitle,
-  primary,
-  secondary,
-  credit,
-} = Astro.props;
+const { image, alt, eyebrow, title, subtitle, primary, secondary, credit, coords } = Astro.props;
 ---
 
 <section class="hero">
@@ -30,72 +21,53 @@ const {
 
   <div class="hero__inner">
     <div class="wrap hero__content reveal is-visible">
-      {eyebrow && <p class="eyebrow hero__eyebrow">{eyebrow}</p>}
+      {eyebrow && <p class="kicker hero__kicker">{eyebrow}</p>}
       <h1 class="hero__title">{title}</h1>
       {subtitle && <p class="hero__sub">{subtitle}</p>}
       <div class="hero__cta">
         {primary && <a class="btn btn-accent hero__primary" href={primary.href}>{primary.label}</a>}
-        {secondary && <a class="btn btn-light" href={secondary.href}>{secondary.label}</a>}
+        {secondary && (
+          <a class="link-cine hero__secondary" href={secondary.href}>{secondary.label}</a>
+        )}
       </div>
     </div>
 
     <div class="wrap hero__footer">
       <a class="scroll-cue" href={primary ? primary.href : "#featured"} aria-label="Scroll to explore">
         <span>Scroll</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      {credit && <p class="hero__credit">{credit}</p>}
+      <div class="hero__meta">
+        {coords && <p class="hero__coords">{coords}</p>}
+        {credit && <p class="hero__credit">{credit}</p>}
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .hero__content { padding-bottom: clamp(1.5rem, 4vw, 3rem); color: #fbf9f3; }
-  .hero__eyebrow { color: var(--color-clay); margin-bottom: 1rem; }
+  .hero__content { padding-bottom: clamp(1.5rem, 4vw, 3rem); color: var(--color-bone); }
+  .hero__kicker { color: var(--color-clay); margin-bottom: 1.4rem; }
   .hero__title {
-    color: #fff;
+    color: var(--color-bone);
     font-size: var(--text-display);
     line-height: var(--text-display--line-height);
-    font-weight: 420;
-    max-width: 16ch;
-    text-shadow: 0 2px 40px rgba(15, 21, 16, 0.4);
+    font-weight: 340;
+    max-width: 15ch;
+    letter-spacing: -0.025em;
+    text-shadow: 0 4px 60px rgba(5, 6, 5, 0.5);
   }
-  .hero__sub {
-    margin-top: 1.4rem;
-    max-width: 44ch;
-    font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
-    line-height: 1.6;
-    color: rgba(251, 249, 243, 0.92);
-    text-shadow: 0 1px 24px rgba(15, 21, 16, 0.5);
-  }
-  .hero__cta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+  .hero__sub { margin-top: 1.6rem; max-width: 42ch; font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem); line-height: 1.6; color: rgba(244, 239, 227, 0.9); }
+  .hero__cta { margin-top: 2.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+  .hero__secondary { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-bone); }
 
-  .hero__footer {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: clamp(1.25rem, 3vw, 2.25rem);
-  }
-  .scroll-cue {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.35rem;
-    color: rgba(251, 249, 243, 0.85);
-    text-decoration: none;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-  .scroll-cue:hover { color: #fff; }
-  .hero__credit {
-    font-size: 0.74rem;
-    color: rgba(251, 249, 243, 0.6);
-    text-align: right;
-    max-width: 22ch;
-  }
+  .hero__footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding-bottom: clamp(1.25rem, 3vw, 2.25rem); }
+  .scroll-cue { display: inline-flex; flex-direction: column; align-items: center; gap: 0.4rem; color: rgba(244, 239, 227, 0.85); text-decoration: none; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; }
+  .scroll-cue:hover { color: var(--color-bone); }
+  .hero__meta { text-align: right; }
+  .hero__coords { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; color: rgba(244, 239, 227, 0.7); }
+  .hero__credit { font-size: 0.72rem; color: rgba(244, 239, 227, 0.5); max-width: 24ch; margin-top: 0.3rem; }
+  @media (max-width: 600px) { .hero__meta { display: none; } }
 </style>
 
 <script>
@@ -105,14 +77,10 @@ const {
     let ticking = false;
     const update = () => {
       const y = window.scrollY;
-      if (y < window.innerHeight * 1.2) {
-        media.style.transform = `translate3d(0, ${y * 0.28}px, 0)`;
-      }
+      if (y < window.innerHeight * 1.2) media.style.transform = `translate3d(0, ${y * 0.3}px, 0)`;
       ticking = false;
     };
-    window.addEventListener("scroll", () => {
-      if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
-    }, { passive: true });
+    window.addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
     update();
   }
 </script>

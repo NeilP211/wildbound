@@ -1,199 +1,198 @@
 ---
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
-import DestinationCard from "../components/DestinationCard.astro";
-import RegionSection from "../components/RegionSection.astro";
-import ItineraryCard from "../components/ItineraryCard.astro";
-import { destinations, featured, REGION_ORDER, getByRegion, getDestination } from "../data/destinations.js";
+import Scene from "../components/Scene.astro";
+import Reel from "../components/Reel.astro";
+import { destinations, REGION_ORDER, getByRegion, getDestination } from "../data/destinations.js";
 import { itineraries } from "../data/itineraries.js";
 import { ORIGINS, DEFAULT_ORIGIN } from "../lib/origins.js";
-import { withBase } from "../lib/site.js";
+import { withBase, REGION_META } from "../lib/site.js";
+import { fileUrl, srcSet } from "../lib/img.js";
 
 const heroDest = getDestination("lauterbrunnen");
 const heroImg = heroDest.images[0];
+const heroCoords = `46.59N / 7.91E`;
+
+// Three full-screen featured "scenes" to scroll through like a film.
+const sceneIds = ["torres-del-paine", "dolomites", "banff"];
+const scenes = sceneIds.map((id) => getDestination(id));
+
+// Region reels keep a running index across regions (01..19).
+let runningIndex = 0;
+const regionReels = REGION_ORDER.map((region) => {
+  const dests = getByRegion(region);
+  const startIndex = runningIndex + 1;
+  runningIndex += dests.length;
+  return { region, dests, startIndex, meta: REGION_META[region] };
+});
+
+const itinHero = (itin) => {
+  const d = getDestination(itin.heroDestId);
+  return d ? (d.images[itin.heroImageIndex || 0] || d.images[0]) : null;
+};
 ---
 
 <Base solidNav={false}>
   <Hero
     image={heroImg.file}
     alt={heroImg.alt}
-    eyebrow="Wildbound / Nature travel"
+    eyebrow="Wildbound / Nature, in wide screen"
     title="Go where the map runs out of roads."
-    subtitle="A field guide to the planet's most breathtaking wild places, and the simplest way to plan the trip there."
+    subtitle="A field guide to the planet's most cinematic wild places, and the simplest way to get yourself there."
     primary={{ label: "Explore destinations", href: "#featured" }}
     secondary={{ label: "How planning works", href: "#plan" }}
-    credit={`Hero: Lauterbrunnen, Switzerland. Photo: ${heroImg.credit}`}
+    coords={heroCoords}
+    credit={`Lauterbrunnen, Switzerland / ${heroImg.credit}`}
   />
 
-  <!-- Featured -->
-  <section class="section featured" id="featured" aria-labelledby="featured-h">
-    <div class="wrap">
-      <header class="section__head reveal">
-        <p class="eyebrow">Featured</p>
-        <h2 class="section__title" id="featured-h">Six places to start dreaming</h2>
-        <p class="section__lede">
-          A shortlist of the showstoppers: the views that empty your camera roll and
-          rearrange your plans. Every one is a tap away from flights and a bed.
-        </p>
-      </header>
-
-      <div class="featured-grid">
-        {featured.map((dest, i) => (
-          <div class:list={["reveal", { "featured-grid__lead": i === 0 }]} style={`--reveal-delay:${Math.min(i, 4) * 80}ms`}>
-            <DestinationCard dest={dest} feature={i === 0} eager={i === 0} />
-          </div>
-        ))}
-      </div>
-
-      <p class="featured-all reveal">
-        <a class="btn btn-ghost" href="#regions">See all {destinations.length} destinations</a>
+  <!-- Manifesto -->
+  <section class="manifesto" id="featured">
+    <div class="wrap manifesto__inner">
+      <p class="kicker reveal">The collection / {destinations.length} destinations</p>
+      <h2 class="manifesto__title reveal">Nineteen places worth crossing an ocean for.</h2>
+      <p class="manifesto__text reveal">
+        Mountains that turn pink at dusk, fjords with their own weather, plains that
+        run past the curve of the earth. Each one comes with the story, the season
+        to go, and a single tap into a real, pre-filled search for flights and a bed.
       </p>
     </div>
   </section>
 
-  <!-- Plan a trip -->
-  <section class="plan" id="plan" aria-labelledby="plan-h">
+  <!-- Featured immersive scenes -->
+  {scenes.map((d, i) => (
+    <Scene dest={d} index={i + 1} total={scenes.length} align={i % 2 === 0 ? "left" : "right"} />
+  ))}
+
+  <!-- Regions as horizontal reels -->
+  <div id="regions">
+    {regionReels.map((r) => (
+      <Reel
+        id={`region-${r.meta.id}`}
+        kicker={r.meta.label}
+        title={r.meta.blurb}
+        dests={r.dests}
+        startIndex={r.startIndex}
+      />
+    ))}
+  </div>
+
+  <!-- Itineraries as editorial rows -->
+  <section class="itins" id="itineraries">
+    <div class="wrap itins__head reveal">
+      <p class="kicker">Trip ideas / {itineraries.length} routes</p>
+      <h2 class="itins__title">Films you can actually book.</h2>
+    </div>
+    <div class="itins__list">
+      {itineraries.map((itin, i) => {
+        const img = itinHero(itin);
+        return (
+          <a class="irow reveal" href={withBase(`/itineraries/${itin.id}`)} data-flip={i % 2 === 1 ? "true" : "false"}>
+            <div class="irow__media">
+              {img && (
+                <img
+                  src={fileUrl(img.file, 1000)}
+                  srcset={srcSet(img.file, [600, 900, 1200])}
+                  sizes="(min-width: 880px) 52vw, 100vw"
+                  alt={img.alt}
+                  width="1000"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <span class="irow__index">{String(i + 1).padStart(2, "0")}</span>
+            </div>
+            <div class="irow__text">
+              <p class="irow__meta">{itin.region} &nbsp;/&nbsp; {itin.days} days &nbsp;/&nbsp; {itin.pace}</p>
+              <h3 class="irow__title">{itin.title}</h3>
+              <p class="irow__sum">{itin.summary}</p>
+              <span class="link-cine irow__cta">See the day-by-day
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Plan hub -->
+  <section class="plan" id="plan">
     <div class="wrap plan__inner">
       <div class="plan__intro reveal">
-        <p class="eyebrow plan__eyebrow">The planning hub</p>
-        <h2 class="plan__title" id="plan-h">Plan it in two clicks, not twenty tabs</h2>
+        <p class="kicker">The planning hub</p>
+        <h2 class="plan__title">Two clicks, not twenty tabs.</h2>
         <p class="plan__text">
-          Wildbound does not sell flights or hotels and never sees your searches.
-          Each destination simply hands you pre-filled links: set your home airport
-          once and every "Find flights" button opens Google Flights for the right
-          route. Hotels open a Booking.com or Airbnb search for the exact valley,
-          coast or canyon you are reading about.
+          Wildbound sells nothing and never sees your searches. Set your home airport
+          once and every "Find flights" link opens Google Flights for the right route.
+          Hotels open a Booking.com or Airbnb search for the exact valley, coast or
+          canyon you are reading about.
         </p>
         <label class="plan__origin">
-          <span>Your home airport</span>
-          <select class="nav-origin" data-origin-select autocomplete="off" aria-label="Your departure airport">
+          <span>Home airport</span>
+          <select class="select-cine" data-origin-select autocomplete="off" aria-label="Your departure airport">
             {ORIGINS.map((o) => (
               <option value={o.code} selected={o.code === DEFAULT_ORIGIN}>{o.code} - {o.city}</option>
             ))}
           </select>
         </label>
-        <p class="plan__hint">Saved on your device. Currently flying from <strong data-origin-label>{DEFAULT_ORIGIN}</strong>.</p>
+        <p class="plan__hint">Saved to your device. Currently flying from <strong data-origin-label>{DEFAULT_ORIGIN}</strong>.</p>
       </div>
       <ol class="plan__steps reveal">
-        <li><span class="plan__num">1</span><div><h3>Pick a place</h3><p>Open any destination for the story, the best season and a photo gallery.</p></div></li>
-        <li><span class="plan__num">2</span><div><h3>Set your airport</h3><p>Choose your nearest origin from the menu so flight links know where you start.</p></div></li>
-        <li><span class="plan__num">3</span><div><h3>Open a real search</h3><p>Hit Find flights or Find hotels to land in a live, pre-filled booking search.</p></div></li>
+        <li><span class="plan__no">01</span><div><h3>Pick a place</h3><p>Open any destination for the story, the best season and a photo gallery.</p></div></li>
+        <li><span class="plan__no">02</span><div><h3>Set your airport</h3><p>Choose your nearest origin so flight links know where you start.</p></div></li>
+        <li><span class="plan__no">03</span><div><h3>Open a real search</h3><p>Hit Find flights or Find hotels and land in a live, pre-filled booking search.</p></div></li>
       </ol>
-    </div>
-  </section>
-
-  <!-- Regions -->
-  <div id="regions">
-    <div class="wrap region-intro reveal">
-      <p class="eyebrow">Every corner of the wild</p>
-      <h2 class="section__title">Explore by region</h2>
-    </div>
-    {REGION_ORDER.map((region, i) => (
-      <RegionSection region={region} dests={getByRegion(region)} alt={i === 1} />
-    ))}
-  </div>
-
-  <!-- Itineraries -->
-  <section class="section itins" id="itineraries" aria-labelledby="itins-h">
-    <div class="wrap">
-      <header class="section__head reveal">
-        <p class="eyebrow">Trip ideas</p>
-        <h2 class="section__title" id="itins-h">Ready-made adventures</h2>
-        <p class="section__lede">
-          Five routes we would book tomorrow, each with a day-by-day outline and the
-          links to make them real. Treat them as a starting line, not a script.
-        </p>
-      </header>
-      <div class="itins-grid">
-        {itineraries.map((itin, i) => (
-          <div class="reveal" style={`--reveal-delay:${Math.min(i, 4) * 80}ms`}>
-            <ItineraryCard itin={itin} />
-          </div>
-        ))}
-      </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .section { padding-block: clamp(3.5rem, 8vw, 7rem); }
-  .section__head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
-  .section__title { font-size: var(--text-h1); margin-top: 0.7rem; }
-  .section__lede { margin-top: 1.1rem; font-size: 1.1rem; line-height: 1.7; color: var(--color-ink-soft); max-width: 42rem; }
+  /* Manifesto */
+  .manifesto { background: var(--color-bg); padding-block: clamp(5rem, 14vh, 10rem); }
+  .manifesto__inner { max-width: 56rem; }
+  .manifesto__title { font-size: var(--text-h1); margin-top: 1.2rem; }
+  .manifesto__text { margin-top: 1.6rem; font-size: clamp(1.1rem, 0.98rem + 0.55vw, 1.4rem); line-height: 1.65; color: var(--color-ink-soft); max-width: 46rem; }
 
-  .featured { padding-top: clamp(3.5rem, 8vw, 6rem); }
-  .featured-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: clamp(1.25rem, 2.5vw, 2rem);
-  }
-  .featured-all { margin-top: 2.5rem; text-align: center; }
+  /* Regions wrapper */
+  #regions { padding-block: clamp(2rem, 5vw, 4rem); }
 
-  @media (min-width: 720px) {
-    .featured-grid { grid-template-columns: repeat(2, 1fr); }
+  /* Itineraries */
+  .itins { background: var(--color-bg-2); padding-block: clamp(4rem, 9vw, 7rem); border-top: 1px solid var(--color-line); }
+  .itins__head { max-width: 52rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .itins__title { font-size: var(--text-h1); margin-top: 1rem; }
+  .itins__list { display: flex; flex-direction: column; gap: clamp(2.5rem, 6vw, 5rem); }
+  .irow {
+    display: grid; grid-template-columns: 1fr; gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: center; text-decoration: none; color: inherit;
   }
-  @media (min-width: 1040px) {
-    .featured-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; }
-    .featured-grid__lead { grid-column: span 2; grid-row: span 2; }
-  }
+  .irow__media { position: relative; overflow: hidden; border-radius: var(--radius-card); aspect-ratio: 16 / 10; background: var(--color-night); }
+  .irow__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease-cine); }
+  .irow:hover .irow__media img { transform: scale(1.05); }
+  .irow__index { position: absolute; top: 1rem; left: 1.1rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; color: var(--color-bone); background: rgba(5,6,5,0.45); border: 1px solid rgba(244,239,227,0.25); border-radius: 999px; padding: 0.25rem 0.6rem; backdrop-filter: blur(6px); }
+  .irow__meta { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-clay); }
+  .irow__title { font-size: var(--text-h2); margin-top: 0.7rem; }
+  .irow__sum { margin-top: 1rem; color: var(--color-ink-soft); line-height: 1.6; max-width: 42ch; }
+  .irow__cta { margin-top: 1.4rem; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
 
-  /* Plan band */
-  .plan {
-    background: var(--color-forest);
-    color: var(--color-bone);
-  }
-  .plan__inner {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: clamp(2rem, 5vw, 4rem);
-    padding-block: clamp(3rem, 7vw, 5.5rem);
-    align-items: center;
-  }
-  .plan__eyebrow { color: var(--color-clay-bright); }
-  .plan__title { color: var(--color-bone); font-size: var(--text-h1); margin-top: 0.7rem; max-width: 16ch; }
-  .plan__text { margin-top: 1.2rem; color: rgba(245, 241, 232, 0.82); line-height: 1.75; max-width: 46ch; }
-  .plan__origin {
-    margin-top: 1.8rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(245, 241, 232, 0.7);
-  }
-  .plan__hint { margin-top: 0.8rem; font-size: 0.88rem; color: rgba(245, 241, 232, 0.65); }
+  /* Plan */
+  .plan { background: var(--color-night); padding-block: clamp(4rem, 9vw, 7rem); border-top: 1px solid var(--color-line); }
+  .plan__inner { display: grid; grid-template-columns: 1fr; gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
+  .plan__title { font-size: var(--text-h1); margin-top: 1rem; max-width: 14ch; }
+  .plan__text { margin-top: 1.4rem; color: var(--color-ink-soft); line-height: 1.7; max-width: 46ch; }
+  .plan__origin { margin-top: 2rem; display: flex; align-items: center; gap: 1rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-muted); flex-wrap: wrap; }
+  .plan__hint { margin-top: 1rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-muted); }
   .plan__hint strong { color: var(--color-bone); }
-  .plan__steps { list-style: none; display: flex; flex-direction: column; gap: 1.4rem; margin: 0; padding: 0; }
-  .plan__steps li { display: flex; gap: 1rem; align-items: flex-start; }
-  .plan__num {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 2.4rem;
-    height: 2.4rem;
-    border-radius: 999px;
-    border: 1px solid rgba(245, 241, 232, 0.35);
-    font-family: var(--font-serif);
-    font-size: 1.1rem;
-    color: var(--color-clay-bright);
-  }
-  .plan__steps h3 { color: var(--color-bone); font-size: 1.15rem; }
-  .plan__steps p { color: rgba(245, 241, 232, 0.72); font-size: 0.95rem; margin-top: 0.2rem; line-height: 1.55; }
+  .plan__steps { list-style: none; display: flex; flex-direction: column; gap: 1.6rem; margin: 0; padding: 0; }
+  .plan__steps li { display: flex; gap: 1.2rem; align-items: flex-start; padding-bottom: 1.6rem; border-bottom: 1px solid var(--color-line); }
+  .plan__steps li:last-child { border-bottom: 0; }
+  .plan__no { font-family: var(--font-mono); font-size: 0.9rem; color: var(--color-clay); padding-top: 0.2rem; }
+  .plan__steps h3 { font-size: 1.25rem; }
+  .plan__steps p { color: var(--color-ink-soft); font-size: 0.96rem; margin-top: 0.3rem; line-height: 1.55; }
 
-  .region-intro { padding-top: clamp(3rem, 7vw, 5rem); max-width: 46rem; }
-
-  .itins { background: var(--color-bone-deep); }
-  .itins-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: clamp(1.25rem, 2.5vw, 2rem);
-  }
-  @media (min-width: 640px) { .itins-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { .itins-grid { grid-template-columns: repeat(3, 1fr); } }
-
-  @media (min-width: 900px) {
-    .plan__inner { grid-template-columns: 1.1fr 0.9fr; }
+  @media (min-width: 880px) {
+    .irow { grid-template-columns: 1.1fr 0.9fr; }
+    .irow[data-flip="true"] .irow__media { order: 2; }
+    .plan__inner { grid-template-columns: 1.05fr 0.95fr; }
   }
 </style>

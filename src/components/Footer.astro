@@ -5,25 +5,29 @@ const year = 2026;
 ---
 
 <footer class="footer" id="about">
+  <div class="wrap footer-cta reveal">
+    <p class="kicker">Start somewhere wild</p>
+    <a class="footer-cta__link" href={`${home}#regions`}>
+      Find your next horizon
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="footer-logo" href={home}>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 21c0-6 0-9 0-9m0 0c0-3 2.6-6.5 7-7-.2 4.6-3 7.3-7 7zm0 0C12 9 9.4 5.6 5 5.1 5.2 9.7 8 12.4 12 12z"
-            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <span>Wildbound</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 19l6-11 4 7 2-3 6 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <span>wildbound</span>
       </a>
       <p class="footer-blurb">
-        Wildbound is a love letter to wild places: a hand-built field guide to the
-        mountains, coasts and forests worth crossing the world for, with the
-        planning links to get you there.
+        A hand-built field guide to the mountains, coasts and forests worth crossing
+        the world for, with the planning links to get you there.
       </p>
     </div>
 
     <nav class="footer-col" aria-label="Explore">
       <h2 class="footer-head">Explore</h2>
-      <a href={`${home}#featured`}>Featured</a>
+      <a href={`${home}#featured`}>The collection</a>
       <a href={`${home}#region-united-states`}>United States</a>
       <a href={`${home}#region-europe`}>Europe</a>
       <a href={`${home}#region-rest-of-world`}>Rest of World</a>
@@ -32,108 +36,53 @@ const year = 2026;
     <nav class="footer-col" aria-label="Plan">
       <h2 class="footer-head">Plan</h2>
       <a href={`${home}#itineraries`}>Trip ideas</a>
-      <a href={`${home}#plan`}>Plan a trip</a>
-      <a href={withBase("/itineraries/alps-10-day")}>Alps in 10 days</a>
-      <a href={withBase("/itineraries/us-parks-road-trip")}>US parks road trip</a>
+      <a href={`${home}#plan`}>Planning hub</a>
+      <a href={withBase("/itineraries/iceland-ring-road")}>Iceland ring road</a>
+      <a href={withBase("/itineraries/patagonia-w-trek")}>Patagonia W trek</a>
     </nav>
 
     <div class="footer-col">
-      <h2 class="footer-head">About</h2>
-      <p class="footer-note">
-        Every photograph here is freely licensed by Wikimedia Commons
-        contributors (CC BY / CC BY-SA / public domain). Full per-photo credit
-        appears on each destination page.
-      </p>
-      <p class="footer-note">
-        Planning links open pre-filled searches on Google Flights, Booking.com,
-        Airbnb and GetYourGuide. Wildbound takes no booking fee and sells nothing.
-      </p>
+      <h2 class="footer-head">Credits</h2>
+      <p class="footer-note">Every photograph is freely licensed by Wikimedia Commons contributors. Full per-photo credit appears on each destination page.</p>
+      <p class="footer-note">Planning links open pre-filled searches on Google Flights, Booking.com, Airbnb and GetYourGuide. Wildbound takes no fee and sells nothing.</p>
     </div>
   </div>
 
   <div class="wrap footer-bar">
-    <p>&copy; {year} {SITE.name}. A demonstration project, made with care.</p>
+    <p>&copy; {year} {SITE.name} &nbsp;/&nbsp; a demonstration project, made with care.</p>
     <a class="to-top" href="#main" aria-label="Back to top">
       Back to top
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 19V5m0 0l-6 6m6-6l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0l-6 6m6-6l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
 </footer>
 
 <style>
-  .footer {
-    background: var(--color-forest-deep);
-    color: rgba(245, 241, 232, 0.82);
-    padding-top: 4.5rem;
-    margin-top: 5rem;
+  .footer { background: var(--color-night); border-top: 1px solid var(--color-line); margin-top: 0; }
+  .footer-cta { padding-block: clamp(3.5rem, 8vw, 6rem); border-bottom: 1px solid var(--color-line); }
+  .footer-cta__link {
+    display: inline-flex; align-items: center; gap: 1.2rem;
+    font-family: var(--font-serif); font-size: var(--text-h1); line-height: 1; color: var(--color-bone);
+    text-decoration: none; margin-top: 1.2rem; transition: color 0.3s, gap 0.4s var(--ease-cine);
   }
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    padding-bottom: 3rem;
-  }
-  .footer-brand { max-width: 30rem; }
-  .footer-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--color-bone);
-    font-family: var(--font-serif);
-    font-size: 1.4rem;
-    text-decoration: none;
-    margin-bottom: 0.9rem;
-  }
-  .footer-blurb { font-size: 0.98rem; line-height: 1.7; }
-  .footer-col { display: flex; flex-direction: column; gap: 0.6rem; }
-  .footer-head {
-    font-family: var(--font-sans);
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-sage);
-    margin-bottom: 0.3rem;
-  }
-  .footer-col a {
-    color: rgba(245, 241, 232, 0.82);
-    text-decoration: none;
-    font-size: 0.95rem;
-    transition: color 0.2s;
-    width: fit-content;
-  }
-  .footer-col a:hover { color: var(--color-bone); text-decoration: underline; text-underline-offset: 3px; }
-  .footer-note { font-size: 0.86rem; line-height: 1.6; color: rgba(245, 241, 232, 0.62); }
+  .footer-cta__link:hover { color: var(--color-clay); gap: 1.8rem; }
+  .footer-cta__link svg { color: var(--color-clay); flex: none; }
 
-  .footer-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    align-items: center;
-    justify-content: space-between;
-    padding-block: 1.5rem;
-    border-top: 1px solid rgba(245, 241, 232, 0.14);
-    font-size: 0.85rem;
-    color: rgba(245, 241, 232, 0.6);
-  }
-  .to-top {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    color: var(--color-bone);
-    text-decoration: none;
-    font-weight: 600;
-  }
+  .footer-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .footer-brand { max-width: 32rem; }
+  .footer-logo { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-bone); font-family: var(--font-serif); font-size: 1.3rem; text-decoration: none; margin-bottom: 1rem; }
+  .footer-logo svg { color: var(--color-clay); }
+  .footer-blurb { color: var(--color-ink-soft); line-height: 1.7; font-size: 0.98rem; }
+  .footer-col { display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-head { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-clay); margin-bottom: 0.4rem; }
+  .footer-col a { color: var(--color-ink-soft); text-decoration: none; font-size: 0.95rem; width: fit-content; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--color-bone); }
+  .footer-note { font-size: 0.85rem; line-height: 1.6; color: var(--color-muted); }
+
+  .footer-bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding-block: 1.6rem; border-top: 1px solid var(--color-line); font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.04em; color: var(--color-muted); }
+  .to-top { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--color-bone); text-decoration: none; }
   .to-top:hover { color: var(--color-clay); }
 
-  @media (min-width: 720px) {
-    .footer-grid { grid-template-columns: 1.6fr 1fr 1fr; }
-    .footer-brand { grid-column: 1 / -1; }
-  }
-  @media (min-width: 1000px) {
-    .footer-grid { grid-template-columns: 2fr 1fr 1fr 1.6fr; }
-    .footer-brand { grid-column: auto; }
-  }
+  @media (min-width: 720px) { .footer-grid { grid-template-columns: 1.6fr 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+  @media (min-width: 1000px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1.6fr; } .footer-brand { grid-column: auto; } }
 </style>

@@ -2,115 +2,96 @@
 import { withBase } from "../lib/site.js";
 import { srcSet, fileUrl } from "../lib/img.js";
 
-const { dest, eager = false, feature = false } = Astro.props;
+const { dest, eager = false, index = null } = Astro.props;
 const hero = dest.images[dest.heroIndex || 0] || dest.images[0];
 const href = withBase(`/destinations/${dest.id}`);
+const lat = `${Math.abs(dest.coords.lat).toFixed(2)}${dest.coords.lat >= 0 ? "N" : "S"}`;
+const lng = `${Math.abs(dest.coords.lng).toFixed(2)}${dest.coords.lng >= 0 ? "E" : "W"}`;
 ---
 
-<a class:list={["card", "dest-card", { "dest-card--feature": feature }]} href={href}>
-  <div class="card-media dest-card__media">
+<a class="pcard" href={href}>
+  <div class="pcard__media">
     <img
-      src={fileUrl(hero.file, feature ? 1080 : 768)}
-      srcset={srcSet(hero.file, feature ? [600, 900, 1280, 1600] : [400, 600, 900, 1200])}
-      sizes={feature ? "(min-width: 900px) 40vw, 100vw" : "(min-width: 900px) 30vw, (min-width: 600px) 45vw, 100vw"}
+      src={fileUrl(hero.file, 720)}
+      srcset={srcSet(hero.file, [400, 600, 800, 1000])}
+      sizes="(min-width: 860px) 30vw, 75vw"
       alt={hero.alt}
-      width="1200"
+      width="600"
       height="800"
       loading={eager ? "eager" : "lazy"}
       decoding="async"
     />
-    <span class="dest-card__region">{dest.region}</span>
+    <div class="pcard__grad"></div>
   </div>
-  <div class="dest-card__body">
-    <div class="dest-card__head">
-      <h3 class="dest-card__name">{dest.name}</h3>
-      <span class="dest-card__country">{dest.country}</span>
-    </div>
-    <p class="dest-card__blurb">{dest.blurb}</p>
-    <div class="dest-card__foot">
-      <span class="dest-card__season">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7" />
-          <path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-        </svg>
-        {dest.bestTime}
-      </span>
-      <span class="dest-card__go" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </span>
-    </div>
+
+  <div class="pcard__top">
+    <span class="pcard__region">{dest.region}</span>
+    <span class="pcard__coord">{lat} {lng}</span>
+  </div>
+
+  <div class="pcard__body">
+    {index !== null && <span class="pcard__no">{String(index).padStart(2, "0")}</span>}
+    <h3 class="pcard__name">{dest.name}</h3>
+    <p class="pcard__country">{dest.country}</p>
+    <p class="pcard__blurb">{dest.blurb}</p>
+    <span class="pcard__cue">
+      <span>{dest.bestTime}</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
   </div>
 </a>
 
 <style>
-  .dest-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; height: 100%; }
-  .dest-card__media { aspect-ratio: 3 / 2; }
-  .dest-card--feature .dest-card__media { aspect-ratio: 4 / 3; }
-  .dest-card__region {
-    position: absolute;
-    top: 0.85rem;
-    left: 0.85rem;
-    z-index: 2;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #fff;
-    background: rgba(24, 33, 26, 0.55);
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: var(--radius-pill);
-    padding: 0.32rem 0.7rem;
-  }
-  .dest-card__body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    padding: 1.15rem 1.25rem 1.25rem;
-    flex: 1;
-  }
-  .dest-card__head { display: flex; flex-direction: column; gap: 0.1rem; }
-  .dest-card__name { font-size: var(--text-h3); line-height: 1.15; }
-  .dest-card__country {
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
-  .dest-card__blurb {
-    font-size: 0.95rem;
-    color: var(--color-ink-soft);
-    line-height: 1.55;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    -webkit-box-orient: vertical;
+  .pcard {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-card);
     overflow: hidden;
-    flex: 1;
+    text-decoration: none;
+    color: var(--color-bone);
+    background: var(--color-night);
+    isolation: isolate;
   }
-  .dest-card__foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 0.35rem;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--color-line);
+  .pcard__media { position: absolute; inset: 0; z-index: 0; }
+  .pcard__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease-cine), filter 0.6s; }
+  .pcard:hover .pcard__media img, .pcard:focus-visible .pcard__media img { transform: scale(1.07); }
+  .pcard__grad {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to top, rgba(5,6,5,0.92) 4%, rgba(5,6,5,0.45) 34%, rgba(5,6,5,0.05) 58%, rgba(5,6,5,0.35) 100%);
   }
-  .dest-card__season {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--color-moss);
+
+  .pcard__top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 1.2rem;
+    font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase;
   }
-  .dest-card__go {
-    display: inline-flex;
-    color: var(--color-terracotta);
-    transition: transform 0.3s var(--ease-out-soft);
+  .pcard__region { color: var(--color-clay); }
+  .pcard__coord { color: rgba(244,239,227,0.7); }
+
+  .pcard__body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 1.4rem 1.3rem; }
+  .pcard__no { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-clay); letter-spacing: 0.1em; }
+  .pcard__name { font-size: var(--text-h3); line-height: 1.05; margin-top: 0.3rem; color: var(--color-bone); }
+  .pcard__country { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244,239,227,0.6); margin-top: 0.4rem; }
+  .pcard__blurb {
+    font-size: 0.92rem; line-height: 1.5; color: rgba(244,239,227,0.82); margin-top: 0.7rem;
+    max-height: 0; opacity: 0; overflow: hidden;
+    transition: max-height 0.6s var(--ease-cine), opacity 0.5s, margin-top 0.5s;
   }
-  .dest-card:hover .dest-card__go { transform: translateX(4px); }
+  .pcard__cue {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid rgba(244,239,227,0.18);
+    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(244,239,227,0.78);
+  }
+  .pcard__cue svg { color: var(--color-clay); transition: transform 0.4s var(--ease-cine); }
+  .pcard:hover .pcard__cue svg { transform: translateX(5px); }
+
+  @media (hover: hover) {
+    .pcard:hover .pcard__blurb, .pcard:focus-visible .pcard__blurb { max-height: 7rem; opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pcard__blurb { transition: none; }
+  }
 </style>

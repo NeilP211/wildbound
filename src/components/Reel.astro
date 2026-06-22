@@ -1,0 +1,85 @@
+---
+import DestinationCard from "./DestinationCard.astro";
+
+const { id, kicker, title, dests, startIndex = 1 } = Astro.props;
+---
+
+<section class="reel-sec" id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap reel-head">
+    <div class="reel-head__text reveal">
+      <p class="kicker">{kicker}</p>
+      <h2 class="reel-title" id={`${id}-h`}>{title}</h2>
+    </div>
+    <div class="reel-head__meta reveal">
+      <span class="reel-count">{String(dests.length).padStart(2, "0")} places</span>
+      <div class="reel__nav">
+        <button class="reel__btn" type="button" data-reel-prev aria-label="Scroll left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="reel__btn" type="button" data-reel-next aria-label="Scroll right">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="reel" data-reel>
+    <div class="reel__track" data-reel-track>
+      {dests.map((d, i) => (
+        <div class="reel__panel"><DestinationCard dest={d} index={startIndex + i} /></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .reel-sec { padding-block: clamp(3rem, 6vw, 5.5rem); }
+  .reel-head {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 1.25rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .reel-title { font-size: var(--text-h1); margin-top: 0.9rem; max-width: 18ch; }
+  .reel-head__meta { display: flex; align-items: center; gap: 1.5rem; }
+  .reel-count { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); }
+  .reel__nav { position: static; }
+</style>
+
+<script>
+  document.querySelectorAll("[data-reel]").forEach((reel) => {
+    const track = reel.querySelector("[data-reel-track]");
+    if (!track) return;
+    const sec = reel.closest(".reel-sec");
+    const prev = sec && sec.querySelector("[data-reel-prev]");
+    const next = sec && sec.querySelector("[data-reel-next]");
+
+    const step = () => Math.max(track.clientWidth * 0.8, 280);
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= max;
+    };
+    if (prev) prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+    if (next) next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+
+    // Drag-to-scroll (pointer). Suppress the click that ends a real drag.
+    let down = false, startX = 0, startLeft = 0, moved = 0;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      down = true; moved = 0; startX = e.clientX; startLeft = track.scrollLeft;
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) { track.classList.add("is-dragging"); moved = Math.abs(dx); }
+      track.scrollLeft = startLeft - dx;
+    });
+    const end = () => { down = false; track.classList.remove("is-dragging"); };
+    track.addEventListener("pointerup", end);
+    track.addEventListener("pointercancel", end);
+    track.addEventListener("click", (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+  });
+</script>
