@@ -1,6 +1,6 @@
 ---
 import { withBase } from "../lib/site.js";
-import { srcSet, commonsResize } from "../lib/img.js";
+import { srcSet, fileUrl } from "../lib/img.js";
 
 const { dest, eager = false, feature = false } = Astro.props;
 const hero = dest.images[dest.heroIndex || 0] || dest.images[0];
@@ -10,8 +10,8 @@ const href = withBase(`/destinations/${dest.id}`);
 <a class:list={["card", "dest-card", { "dest-card--feature": feature }]} href={href}>
   <div class="card-media dest-card__media">
     <img
-      src={commonsResize(hero.url, feature ? 1080 : 768)}
-      srcset={srcSet(hero.url, feature ? [600, 900, 1280, 1600] : [400, 600, 900, 1200])}
+      src={fileUrl(hero.file, feature ? 1080 : 768)}
+      srcset={srcSet(hero.file, feature ? [600, 900, 1280, 1600] : [400, 600, 900, 1200])}
       sizes={feature ? "(min-width: 900px) 40vw, 100vw" : "(min-width: 900px) 30vw, (min-width: 600px) 45vw, 100vw"}
       alt={hero.alt}
       width="1200"

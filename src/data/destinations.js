@@ -36,35 +36,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Half_Dome_with_Eastern_Yosemite_Valley.jpg/1920px-Half_Dome_with_Eastern_Yosemite_Valley.jpg",
+        "file": "Half_Dome_with_Eastern_Yosemite_Valley.jpg",
         "credit": "Thomas Wolf, www.foto-tw.de",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Half_Dome_with_Eastern_Yosemite_Valley.jpg",
         "alt": "Half Dome rising above the forested eastern Yosemite Valley seen from Glacier Point"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Tunnel_view_at_Yosemite_dllu.jpg/1920px-Tunnel_view_at_Yosemite_dllu.jpg",
+        "file": "Tunnel_view_at_Yosemite_dllu.jpg",
         "credit": "Dllu",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Tunnel_view_at_Yosemite_dllu.jpg",
         "alt": "Tunnel View panorama with El Capitan, Bridalveil Fall and distant Half Dome over the valley"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Yosemite_National_Park_%28CA%2C_USA%29%2C_Yosemite_Valley%2C_Mirror_Lake_--_2022_--_2808.jpg/1920px-Yosemite_National_Park_%28CA%2C_USA%29%2C_Yosemite_Valley%2C_Mirror_Lake_--_2022_--_2808.jpg",
+        "file": "Yosemite_National_Park_%28CA%2C_USA%29%2C_Yosemite_Valley%2C_Mirror_Lake_--_2022_--_2808.jpg",
         "credit": "Dietmar Rabich",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Yosemite_National_Park_(CA,_USA),_Yosemite_Valley,_Mirror_Lake_--_2022_--_2808.jpg",
         "alt": "Granite cliffs and pines reflected in the still waters of Mirror Lake in Yosemite Valley"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Glacier_Point_at_Sunset%2C_Yosemite_NP%2C_CA%2C_US_-_Diliff.jpg/1920px-Glacier_Point_at_Sunset%2C_Yosemite_NP%2C_CA%2C_US_-_Diliff.jpg",
+        "file": "Glacier_Point_at_Sunset%2C_Yosemite_NP%2C_CA%2C_US_-_Diliff.jpg",
         "credit": "Diliff",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Glacier_Point_at_Sunset,_Yosemite_NP,_CA,_US_-_Diliff.jpg",
         "alt": "Wide sunset panorama from Glacier Point across the High Sierra peaks in warm amber light"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Half_dome_yosemite.jpg/1920px-Half_dome_yosemite.jpg",
+        "file": "Half_dome_yosemite.jpg",
         "credit": "RolandAdams",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Half_dome_yosemite.jpg",
@@ -103,35 +103,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Oxbow_Bend_-_Grand_Teton_National_Park_-_Wyoming.jpg/1920px-Oxbow_Bend_-_Grand_Teton_National_Park_-_Wyoming.jpg",
+        "file": "Oxbow_Bend_-_Grand_Teton_National_Park_-_Wyoming.jpg",
         "credit": "Watts",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Oxbow_Bend_-_Grand_Teton_National_Park_-_Wyoming.jpg",
         "alt": "The Teton Range mirrored in the calm Snake River at Oxbow Bend under clear sky"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Cascade_canyon_trail_teton_20190713_095423_1.jpg/1920px-Cascade_canyon_trail_teton_20190713_095423_1.jpg",
+        "file": "Cascade_canyon_trail_teton_20190713_095423_1.jpg",
         "credit": "G. Edward Johnson",
         "license": "CC BY 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Cascade_canyon_trail_teton_20190713_095423_1.jpg",
         "alt": "Rocky Cascade Canyon trail hewn into a forested mountainside with switchbacks and distant peaks"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Teton_Range_33.JPG/1920px-Teton_Range_33.JPG",
+        "file": "Teton_Range_33.JPG",
         "credit": "Miguel Hermoso Cuesta",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Teton_Range_33.JPG",
         "alt": "Snow-streaked Teton Range rising above the winding Snake River and sagebrush flats"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Oxbow_Bend_Morning.jpg/1920px-Oxbow_Bend_Morning.jpg",
+        "file": "Oxbow_Bend_Morning.jpg",
         "credit": "Eric Kilby",
         "license": "CC BY-SA 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Oxbow_Bend_Morning.jpg",
         "alt": "Soft morning light over the Snake River with the Teton peaks and reflected autumn foliage"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Teton_Range_35.JPG/1920px-Teton_Range_35.JPG",
+        "file": "Teton_Range_35.JPG",
         "credit": "Miguel Hermoso Cuesta",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Teton_Range_35.JPG",
@@ -170,35 +170,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Angels_Landing_and_the_Great_White_Throne.jpg/1920px-Angels_Landing_and_the_Great_White_Throne.jpg",
+        "file": "Angels_Landing_and_the_Great_White_Throne.jpg",
         "credit": "Óðinn",
         "license": "CC BY-SA 2.5 ca",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Angels_Landing_and_the_Great_White_Throne.jpg",
         "alt": "Red sandstone spire of Angels Landing beside the towering Great White Throne above the green canyon"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Zion_%22The_Narrows%22_Stream.jpg/1920px-Zion_%22The_Narrows%22_Stream.jpg",
+        "file": "Zion_%22The_Narrows%22_Stream.jpg",
         "credit": "Julianibarra",
         "license": "CC0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Zion_%22The_Narrows%22_Stream.jpg",
         "alt": "The Virgin River flowing out of the Narrows slot canyon between sheer sunlit sandstone walls"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Zion_National_Park_Canyon_Overlook_Trail_View.jpg/1920px-Zion_National_Park_Canyon_Overlook_Trail_View.jpg",
+        "file": "Zion_National_Park_Canyon_Overlook_Trail_View.jpg",
         "credit": "Julianibarra",
         "license": "CC0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Zion_National_Park_Canyon_Overlook_Trail_View.jpg",
         "alt": "Wide view down lower Zion Canyon from the Canyon Overlook Trail with switchback road far below"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Navajo_Sandstone_formations_in_Zion_National_Park%2C_Utah.-_%28USA_2016%29.jpg/1920px-Navajo_Sandstone_formations_in_Zion_National_Park%2C_Utah.-_%28USA_2016%29.jpg",
+        "file": "Navajo_Sandstone_formations_in_Zion_National_Park%2C_Utah.-_%28USA_2016%29.jpg",
         "credit": "Pierre André Leclercq",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Navajo_Sandstone_formations_in_Zion_National_Park,_Utah.-_(USA_2016).jpg",
         "alt": "Layered Navajo sandstone peaks of the Twin Brothers and Bridge Mountain rising under a blue sky"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/East_Temple_-_Overlook_Trail.jpg/1920px-East_Temple_-_Overlook_Trail.jpg",
+        "file": "East_Temple_-_Overlook_Trail.jpg",
         "credit": "The Cosmonaut",
         "license": "CC BY-SA 2.5 ca",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:East_Temple_-_Overlook_Trail.jpg",
@@ -237,35 +237,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Glacier_National_Park%2C_Montana%2C_US_-_2022_14.jpg/1920px-Glacier_National_Park%2C_Montana%2C_US_-_2022_14.jpg",
+        "file": "Glacier_National_Park%2C_Montana%2C_US_-_2022_14.jpg",
         "credit": "TerryDOtt",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Glacier_National_Park,_Montana,_US_-_2022_14.jpg",
         "alt": "Going-to-the-Sun Road winding up mountainsides washed in late autumn color under towering peaks"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Glacier_National_Park%2C_Montana%2C_US_-_2022_12.jpg/1920px-Glacier_National_Park%2C_Montana%2C_US_-_2022_12.jpg",
+        "file": "Glacier_National_Park%2C_Montana%2C_US_-_2022_12.jpg",
         "credit": "TerryDOtt",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Glacier_National_Park,_Montana,_US_-_2022_12.jpg",
         "alt": "Dramatic glacial valley leading toward the tallest jagged peaks of Glacier National Park"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/20240913_Canon_R5_Saint_Mary_Lake-8479.jpg/1920px-20240913_Canon_R5_Saint_Mary_Lake-8479.jpg",
+        "file": "20240913_Canon_R5_Saint_Mary_Lake-8479.jpg",
         "credit": "Balon Greyjoy",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:20240913_Canon_R5_Saint_Mary_Lake-8479.jpg",
         "alt": "Saint Mary Lake stretching blue between steep forested ridges and sharp mountain summits"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Glacier_National_Park%2C_Montana%2C_US_-_2022_13.jpg/1920px-Glacier_National_Park%2C_Montana%2C_US_-_2022_13.jpg",
+        "file": "Glacier_National_Park%2C_Montana%2C_US_-_2022_13.jpg",
         "credit": "TerryDOtt",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Glacier_National_Park,_Montana,_US_-_2022_13.jpg",
         "alt": "View north across calm Lake McDonald toward massive snow-streaked mountains from the pebbled shore"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Glacier_National_Park%2C_Montana%2C_US_-_2022_6.jpg/1920px-Glacier_National_Park%2C_Montana%2C_US_-_2022_6.jpg",
+        "file": "Glacier_National_Park%2C_Montana%2C_US_-_2022_6.jpg",
         "credit": "TerryDOtt",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Glacier_National_Park,_Montana,_US_-_2022_6.jpg",
@@ -304,35 +304,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Ruby_Beach%2C_Washington.jpg/1920px-Ruby_Beach%2C_Washington.jpg",
+        "file": "Ruby_Beach%2C_Washington.jpg",
         "credit": "John Fowler",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Ruby_Beach,_Washington.jpg",
         "alt": "Weathered sea stacks and driftwood along the misty Pacific shoreline at Ruby Beach"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Hoh_Rainforest%2C_mossy_log_tree_NPS_Photo_%2816680304244%29.jpg/1920px-Hoh_Rainforest%2C_mossy_log_tree_NPS_Photo_%2816680304244%29.jpg",
+        "file": "Hoh_Rainforest%2C_mossy_log_tree_NPS_Photo_%2816680304244%29.jpg",
         "credit": "Olympic National Park",
         "license": "Public domain",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Hoh_Rainforest,_mossy_log_tree_NPS_Photo_(16680304244).jpg",
         "alt": "Moss-covered fallen logs and towering green canopy in the lush Hoh Rain Forest"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Olympic_National_Park_%2823073661386%29.jpg/1920px-Olympic_National_Park_%2823073661386%29.jpg",
+        "file": "Olympic_National_Park_%2823073661386%29.jpg",
         "credit": "Olympic National Park",
         "license": "Public domain",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Olympic_National_Park_(23073661386).jpg",
         "alt": "Wild rose blooming on a sunny summer day above clear Lake Crescent"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Hanging_mossy_branch_hoh_rainforest_c_bubar_march_05-2015_%2822656700368%29.jpg/1920px-Hanging_mossy_branch_hoh_rainforest_c_bubar_march_05-2015_%2822656700368%29.jpg",
+        "file": "Hanging_mossy_branch_hoh_rainforest_c_bubar_march_05-2015_%2822656700368%29.jpg",
         "credit": "Olympic National Park",
         "license": "Public domain",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Hanging_mossy_branch_hoh_rainforest_c_bubar_march_05-2015_(22656700368).jpg",
         "alt": "Long strands of club moss draping from forest branches in the Hoh Rain Forest"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Ruby_Beach_WA_low_tide.jpg/1920px-Ruby_Beach_WA_low_tide.jpg",
+        "file": "Ruby_Beach_WA_low_tide.jpg",
         "credit": "TheFirstMotion",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Ruby_Beach_WA_low_tide.jpg",
@@ -371,35 +371,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Bixby_Creek_Bridge_May_2011_panorama.jpg/1920px-Bixby_Creek_Bridge_May_2011_panorama.jpg",
+        "file": "Bixby_Creek_Bridge_May_2011_panorama.jpg",
         "credit": "King of Hearts",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Bixby_Creek_Bridge_May_2011_panorama.jpg",
         "alt": "Sweeping panorama of Bixby Creek Bridge arching across a deep coastal gorge above the Pacific"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Bixby_Creek_Bridge%2C_California%2C_USA_-_May_2013.jpg/1920px-Bixby_Creek_Bridge%2C_California%2C_USA_-_May_2013.jpg",
+        "file": "Bixby_Creek_Bridge%2C_California%2C_USA_-_May_2013.jpg",
         "credit": "Diliff",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Bixby_Creek_Bridge,_California,_USA_-_May_2013.jpg",
         "alt": "Bixby Creek Bridge seen from a grassy headland with the blue ocean beyond"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Big_Sur%2C_Pacific_Coast%2C_California%2C_USA29.jpg/1920px-Big_Sur%2C_Pacific_Coast%2C_California%2C_USA29.jpg",
+        "file": "Big_Sur%2C_Pacific_Coast%2C_California%2C_USA29.jpg",
         "credit": "dconvertini",
         "license": "CC BY-SA 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Big_Sur,_Pacific_Coast,_California,_USA29.jpg",
         "alt": "Rugged Big Sur cliffs dropping to a turquoise cove along the Pacific shoreline"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Big_Sur%2C_Pacific_Coast%2C_California%2C_USA18.jpg/1920px-Big_Sur%2C_Pacific_Coast%2C_California%2C_USA18.jpg",
+        "file": "Big_Sur%2C_Pacific_Coast%2C_California%2C_USA18.jpg",
         "credit": "dconvertini",
         "license": "CC BY-SA 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Big_Sur,_Pacific_Coast,_California,_USA18.jpg",
         "alt": "Green coastal hills meeting rocky headlands and crashing surf along Big Sur"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Big_Sur%2C_Pacific_Coast%2C_California%2C_USA37.jpg/1920px-Big_Sur%2C_Pacific_Coast%2C_California%2C_USA37.jpg",
+        "file": "Big_Sur%2C_Pacific_Coast%2C_California%2C_USA37.jpg",
         "credit": "dconvertini",
         "license": "CC BY-SA 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Big_Sur,_Pacific_Coast,_California,_USA37.jpg",
@@ -438,35 +438,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Milolii_valley_Na_Pali_coast_Kauai_Hawaii_%2845554347574%29.jpg/1920px-Milolii_valley_Na_Pali_coast_Kauai_Hawaii_%2845554347574%29.jpg",
+        "file": "Milolii_valley_Na_Pali_coast_Kauai_Hawaii_%2845554347574%29.jpg",
         "credit": "dronepicr",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Milolii_valley_Na_Pali_coast_Kauai_Hawaii_(45554347574).jpg",
         "alt": "Aerial view of green fluted cliffs framing Milolii valley above turquoise Pacific water"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Na_Pali_Coast_Kauai_Hawaii_%2832406276598%29.jpg/1920px-Na_Pali_Coast_Kauai_Hawaii_%2832406276598%29.jpg",
+        "file": "Na_Pali_Coast_Kauai_Hawaii_%2832406276598%29.jpg",
         "credit": "dronepicr",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Na_Pali_Coast_Kauai_Hawaii_(32406276598).jpg",
         "alt": "Long row of ridged sea cliffs and valleys receding along the rugged coastline"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Honopu_Arch_Na_Pali_Coast_Kauai_Hawaii_%2831339252737%29.jpg/1920px-Honopu_Arch_Na_Pali_Coast_Kauai_Hawaii_%2831339252737%29.jpg",
+        "file": "Honopu_Arch_Na_Pali_Coast_Kauai_Hawaii_%2831339252737%29.jpg",
         "credit": "dronepicr",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Honopu_Arch_Na_Pali_Coast_Kauai_Hawaii_(31339252737).jpg",
         "alt": "Massive natural sea arch at Honopu beach carved through towering coastal rock"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Na_Pali_Coast_waterfall_Kauai%2C_Hawaii_%2844461067420%29.jpg/1920px-Na_Pali_Coast_waterfall_Kauai%2C_Hawaii_%2844461067420%29.jpg",
+        "file": "Na_Pali_Coast_waterfall_Kauai%2C_Hawaii_%2844461067420%29.jpg",
         "credit": "dronepicr",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Na_Pali_Coast_waterfall_Kauai,_Hawaii_(44461067420).jpg",
         "alt": "Thin waterfall streaming down a steep emerald cliff face into the sea"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Na_Pali_Coast_%28overlook%29.jpg/1920px-Na_Pali_Coast_%28overlook%29.jpg",
+        "file": "Na_Pali_Coast_%28overlook%29.jpg",
         "credit": "Yanamad (talk) (Uploads)",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Na_Pali_Coast_(overlook).jpg",
@@ -505,35 +505,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/1_lauterbrunnen_valley_wengen_2022.jpg/1920px-1_lauterbrunnen_valley_wengen_2022.jpg",
+        "file": "1_lauterbrunnen_valley_wengen_2022.jpg",
         "credit": "Chensiyuan",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:1_lauterbrunnen_valley_wengen_2022.jpg",
         "alt": "Green Lauterbrunnen valley floor framed by sheer cliffs and snowy peaks seen from Wengen"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/1_lauterbrunnen_valley_2012b.jpg/1920px-1_lauterbrunnen_valley_2012b.jpg",
+        "file": "1_lauterbrunnen_valley_2012b.jpg",
         "credit": "chensiyuan",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:1_lauterbrunnen_valley_2012b.jpg",
         "alt": "Staubbach Falls spilling from a high cliff above the village rooftops of Lauterbrunnen valley"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Lauterbrunnen_valley%2C_mountain_railway_line_of_Bergbahn_Lauterbrunnen_-_M%C3%BCrren_%28BLM%29%2C_cable_car_station_Gr%C3%BCtschalp%2C_Mirrenflue_-_1_lauterbrunnen_valley_wengen_2022_%28cropped%29.jpg/1920px-thumbnail.jpg",
+        "file": "Lauterbrunnen_valley%2C_mountain_railway_line_of_Bergbahn_Lauterbrunnen_-_M%C3%BCrren_%28BLM%29%2C_cable_car_station_Gr%C3%BCtschalp%2C_Mirrenflue_-_1_lauterbrunnen_valley_wengen_2022_%28cropped%29.jpg",
         "credit": "Chensiyuan, crop of photo: User:LudwigSebastianMicheler",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Lauterbrunnen_valley,_mountain_railway_line_of_Bergbahn_Lauterbrunnen_-_M%C3%BCrren_(BLM),_cable_car_station_Gr%C3%BCtschalp,_Mirrenflue_-_1_lauterbrunnen_valley_wengen_2022_(cropped).jpg",
         "alt": "Mountain railway and cable car terraces on green slopes above the cliff-walled valley in spring"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Jungfrau%2C_Lauterbrunnen%2C_Switzerland_%28Unsplash_4MFgD32ZC3k%29.jpg/1920px-Jungfrau%2C_Lauterbrunnen%2C_Switzerland_%28Unsplash_4MFgD32ZC3k%29.jpg",
+        "file": "Jungfrau%2C_Lauterbrunnen%2C_Switzerland_%28Unsplash_4MFgD32ZC3k%29.jpg",
         "credit": "Erol Ahmed erol",
         "license": "CC0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Jungfrau,_Lauterbrunnen,_Switzerland_(Unsplash_4MFgD32ZC3k).jpg",
         "alt": "Snow-capped Jungfrau massif rising above forested ridges near Lauterbrunnen under clear sky"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Eigergletscher_valley_Lauterbrunnen_2022-10-02_01.jpg/1920px-Eigergletscher_valley_Lauterbrunnen_2022-10-02_01.jpg",
+        "file": "Eigergletscher_valley_Lauterbrunnen_2022-10-02_01.jpg",
         "credit": "Leonhard Lenz",
         "license": "CC0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Eigergletscher_valley_Lauterbrunnen_2022-10-02_01.jpg",
@@ -572,35 +572,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Panorama_of_Geirangerfjord_from_Skagefla.jpg/1920px-Panorama_of_Geirangerfjord_from_Skagefla.jpg",
+        "file": "Panorama_of_Geirangerfjord_from_Skagefla.jpg",
         "credit": "Carsten Steger",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Panorama_of_Geirangerfjord_from_Skagefla.jpg",
         "alt": "Sweeping panorama of the deep fjord and cliffs with the Seven Sisters waterfall seen from Skagefla"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Geirangerfjord_.jpg/1920px-Geirangerfjord_.jpg",
+        "file": "Geirangerfjord_.jpg",
         "credit": "Andreas Trepte",
         "license": "CC BY-SA 2.5",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Geirangerfjord_.jpg",
         "alt": "Calm blue-green fjord winding between steep forested mountain walls under soft daylight"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Geirangerfjord_from_%C3%98rnesvingen%2C_2013_June.jpg/1920px-Geirangerfjord_from_%C3%98rnesvingen%2C_2013_June.jpg",
+        "file": "Geirangerfjord_from_%C3%98rnesvingen%2C_2013_June.jpg",
         "credit": "Ximonic (Simo Rasanen)",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Geirangerfjord_from_%C3%98rnesvingen,_2013_June.jpg",
         "alt": "High aerial view of the fjord from the Eagle Bend road overlook in early summer green"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Fiordo_de_Geiranger_desde_Flydalsjuvet%2C_Noruega%2C_2019-09-07%2C_DD_61.jpg/1920px-Fiordo_de_Geiranger_desde_Flydalsjuvet%2C_Noruega%2C_2019-09-07%2C_DD_61.jpg",
+        "file": "Fiordo_de_Geiranger_desde_Flydalsjuvet%2C_Noruega%2C_2019-09-07%2C_DD_61.jpg",
         "credit": "Diego Delso",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Fiordo_de_Geiranger_desde_Flydalsjuvet,_Noruega,_2019-09-07,_DD_61.jpg",
         "alt": "View down the fjord from the Flydalsjuvet rock ledge with mountains receding into haze"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Stranda_Geirangerfjord_lub_2025-07-29_img02.jpg/1920px-Stranda_Geirangerfjord_lub_2025-07-29_img02.jpg",
+        "file": "Stranda_Geirangerfjord_lub_2025-07-29_img02.jpg",
         "credit": "Lukas Beck",
         "license": "CC BY 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Stranda_Geirangerfjord_lub_2025-07-29_img02.jpg",
@@ -639,35 +639,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Saslonch_y_Sela_da_Mont_S%C3%ABuc.jpg/1920px-Saslonch_y_Sela_da_Mont_S%C3%ABuc.jpg",
+        "file": "Saslonch_y_Sela_da_Mont_S%C3%ABuc.jpg",
         "credit": "Wolfgang Moroder. Feel free to use my photos, but please mention me as the author and send",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Saslonch_y_Sela_da_Mont_S%C3%ABuc.jpg",
         "alt": "Langkofel and Sella massifs towering over the green rolling meadows of the Seiser Alm"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Drei_Zinnen_Tre_Cime_di_Lavaredo_Dolomites.jpg/1920px-Drei_Zinnen_Tre_Cime_di_Lavaredo_Dolomites.jpg",
+        "file": "Drei_Zinnen_Tre_Cime_di_Lavaredo_Dolomites.jpg",
         "credit": "Wolfgang Moroder. Feel free to use my photos, but please mention me as the author and send",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Drei_Zinnen_Tre_Cime_di_Lavaredo_Dolomites.jpg",
         "alt": "Aerial view of the three sheer rock monoliths of Tre Cime di Lavaredo in the Dolomites"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Odles_da_Sec%C3%ABda_Gherd%C3%ABina.jpg/1920px-Odles_da_Sec%C3%ABda_Gherd%C3%ABina.jpg",
+        "file": "Odles_da_Sec%C3%ABda_Gherd%C3%ABina.jpg",
         "credit": "Wolfgang Moroder. Feel free to use my photos, but please mention me as the author and send",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Odles_da_Sec%C3%ABda_Gherd%C3%ABina.jpg",
         "alt": "The jagged Geisler peaks seen from Seceda above sloping green alpine pasture"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Faloria_Cortina_d%27Ampezzo_13.jpg/1920px-Faloria_Cortina_d%27Ampezzo_13.jpg",
+        "file": "Faloria_Cortina_d%27Ampezzo_13.jpg",
         "credit": "kallerna",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Faloria_Cortina_d%27Ampezzo_13.jpg",
         "alt": "Panoramic view of the Cristallo massif from Faloria above Cortina d'Ampezzo"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Saslonch_Sella_Pic_Seceda_Odles_inviern.jpg/1920px-Saslonch_Sella_Pic_Seceda_Odles_inviern.jpg",
+        "file": "Saslonch_Sella_Pic_Seceda_Odles_inviern.jpg",
         "credit": "Wolfgang Moroder. Feel free to use my photos, but please mention me as the author and send",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Saslonch_Sella_Pic_Seceda_Odles_inviern.jpg",
@@ -706,35 +706,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Glencoe%2C_Scotland%2C_UK.jpg/1920px-Glencoe%2C_Scotland%2C_UK.jpg",
+        "file": "Glencoe%2C_Scotland%2C_UK.jpg",
         "credit": "Saadtowheed",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Glencoe,_Scotland,_UK.jpg",
         "alt": "Sunlit green valley of Glencoe framed by steep dark mountains under drifting cloud"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Old_Man_of_Storr%2C_Isle_of_Skye%2C_Scotland_-_53731987265.jpg/1920px-Old_Man_of_Storr%2C_Isle_of_Skye%2C_Scotland_-_53731987265.jpg",
+        "file": "Old_Man_of_Storr%2C_Isle_of_Skye%2C_Scotland_-_53731987265.jpg",
         "credit": "rboed*",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Old_Man_of_Storr,_Isle_of_Skye,_Scotland_-_53731987265.jpg",
         "alt": "Towering rock pinnacles of the Old Man of Storr rising above grassy slopes on Skye"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/The_Quiraing%2C_Isle_of_Skye%2C_Scotland_-_53727878238.jpg/1920px-The_Quiraing%2C_Isle_of_Skye%2C_Scotland_-_53727878238.jpg",
+        "file": "The_Quiraing%2C_Isle_of_Skye%2C_Scotland_-_53727878238.jpg",
         "credit": "rboed*",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Quiraing,_Isle_of_Skye,_Scotland_-_53727878238.jpg",
         "alt": "Wide panorama of the Quiraing landslip with green terraces falling toward the distant sea"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/The_Quiraing%2C_Isle_of_Skye%2C_Scotland.jpg/1920px-The_Quiraing%2C_Isle_of_Skye%2C_Scotland.jpg",
+        "file": "The_Quiraing%2C_Isle_of_Skye%2C_Scotland.jpg",
         "credit": "rboed*",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Quiraing,_Isle_of_Skye,_Scotland.jpg",
         "alt": "Folded grassy ridges and rocky outcrops of the Quiraing under shifting Skye light"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Glencoe_Lochan_reflections_3_20211022.jpg/1920px-Glencoe_Lochan_reflections_3_20211022.jpg",
+        "file": "Glencoe_Lochan_reflections_3_20211022.jpg",
         "credit": "Daniel Kraft",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Glencoe_Lochan_reflections_3_20211022.jpg",
@@ -773,35 +773,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Aerial_view_of_Plitvice_Lakes_in_Croatia_%2848607790042%29.jpg/1920px-Aerial_view_of_Plitvice_Lakes_in_Croatia_%2848607790042%29.jpg",
+        "file": "Aerial_view_of_Plitvice_Lakes_in_Croatia_%2848607790042%29.jpg",
         "credit": "dronepicr",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Plitvice_Lakes_in_Croatia_(48607790042).jpg",
         "alt": "Aerial view of turquoise terraced lakes linked by waterfalls amid dense green forest"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/The_Big_Waterfall_%28Veliki_Slap%29_in_Plitvice_Lakes_National_Park%2C_Croatia_%2848607655996%29.jpg/1920px-The_Big_Waterfall_%28Veliki_Slap%29_in_Plitvice_Lakes_National_Park%2C_Croatia_%2848607655996%29.jpg",
+        "file": "The_Big_Waterfall_%28Veliki_Slap%29_in_Plitvice_Lakes_National_Park%2C_Croatia_%2848607655996%29.jpg",
         "credit": "dronepicr",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Big_Waterfall_(Veliki_Slap)_in_Plitvice_Lakes_National_Park,_Croatia_(48607655996).jpg",
         "alt": "Tall Veliki Slap waterfall plunging down a mossy cliff into a green pool"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Waterfalls_at_Plitvica_stream_in_Plitvice_Lakes_National_Park%2C_Croatia_%2848607294088%29.jpg/1920px-Waterfalls_at_Plitvica_stream_in_Plitvice_Lakes_National_Park%2C_Croatia_%2848607294088%29.jpg",
+        "file": "Waterfalls_at_Plitvica_stream_in_Plitvice_Lakes_National_Park%2C_Croatia_%2848607294088%29.jpg",
         "credit": "dronepicr",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Waterfalls_at_Plitvica_stream_in_Plitvice_Lakes_National_Park,_Croatia_(48607294088).jpg",
         "alt": "Cascading waterfalls tumbling over travertine dams between forested banks at Plitvica stream"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Plitvice_Lakes%2C_Croatia%2C_Galovac_jezero.JPG/1920px-Plitvice_Lakes%2C_Croatia%2C_Galovac_jezero.JPG",
+        "file": "Plitvice_Lakes%2C_Croatia%2C_Galovac_jezero.JPG",
         "credit": "Michal Klajban",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Plitvice_Lakes,_Croatia,_Galovac_jezero.JPG",
         "alt": "Calm emerald Galovac lake ringed by green forest with falls feeding its edge"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Plitvice_Lakes_National_Park_BW_2014-10-13_14-08-48.jpg/1920px-Plitvice_Lakes_National_Park_BW_2014-10-13_14-08-48.jpg",
+        "file": "Plitvice_Lakes_National_Park_BW_2014-10-13_14-08-48.jpg",
         "credit": "Berthold Werner",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Plitvice_Lakes_National_Park_BW_2014-10-13_14-08-48.jpg",
@@ -840,35 +840,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Sk%C3%B3gafoss_Waterfall%2C_Iceland%2C_20240720_1411_3075.jpg/1920px-Sk%C3%B3gafoss_Waterfall%2C_Iceland%2C_20240720_1411_3075.jpg",
+        "file": "Sk%C3%B3gafoss_Waterfall%2C_Iceland%2C_20240720_1411_3075.jpg",
         "credit": "Jakub Hałun",
         "license": "CC BY 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Sk%C3%B3gafoss_Waterfall,_Iceland,_20240720_1411_3075.jpg",
         "alt": "Wide Skogafoss waterfall plunging over a green cliff into a misty river plain"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Iceland_Tryggholamyri_plain_Krysuvikurberg_cliffs_IMG_0156.JPG/1920px-Iceland_Tryggholamyri_plain_Krysuvikurberg_cliffs_IMG_0156.JPG",
+        "file": "Iceland_Tryggholamyri_plain_Krysuvikurberg_cliffs_IMG_0156.JPG",
         "credit": "Bjoertvedt",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Iceland_Tryggholamyri_plain_Krysuvikurberg_cliffs_IMG_0156.JPG",
         "alt": "Aerial view of southwestern Iceland's coastal cliffs meeting flat green plains and sea"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Coastline_Looking_South_-_Eastfjords.jpg/1920px-Coastline_Looking_South_-_Eastfjords.jpg",
+        "file": "Coastline_Looking_South_-_Eastfjords.jpg",
         "credit": "Eric Kilby",
         "license": "CC BY-SA 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Coastline_Looking_South_-_Eastfjords.jpg",
         "alt": "Winding coastal road tracing rugged shoreline cliffs above the Icelandic sea"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Reflections_to_the_South_-_Iceland.jpg/1920px-Reflections_to_the_South_-_Iceland.jpg",
+        "file": "Reflections_to_the_South_-_Iceland.jpg",
         "credit": "Eric Kilby",
         "license": "CC BY-SA 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Reflections_to_the_South_-_Iceland.jpg",
         "alt": "Calm coastal water mirroring sky with a distant lighthouse near Hofn"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Skogafoss-02-2018-gje.jpg/1920px-Skogafoss-02-2018-gje.jpg",
+        "file": "Skogafoss-02-2018-gje.jpg",
         "credit": "Gerd Eichmann",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Skogafoss-02-2018-gje.jpg",
@@ -907,35 +907,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg/1920px-Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg",
+        "file": "Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg",
         "credit": "Pedro Szekely from Los Angeles, USA",
         "license": "CC BY-SA 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg",
         "alt": "Dark-capped Cuernos del Paine peaks reflected across the turquoise water of Lake Pehoe"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Towers_of_Paine_-_Torres_del_Paine_National_Park_13.jpg/1920px-Towers_of_Paine_-_Torres_del_Paine_National_Park_13.jpg",
+        "file": "Towers_of_Paine_-_Torres_del_Paine_National_Park_13.jpg",
         "credit": "Thomas Fuhrmann",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Towers_of_Paine_-_Torres_del_Paine_National_Park_13.jpg",
         "alt": "The three sheer granite towers of Paine rising above ridges under broken cloud"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Cuernos_del_Paine-6.jpg/1920px-Cuernos_del_Paine-6.jpg",
+        "file": "Cuernos_del_Paine-6.jpg",
         "credit": "Almonroth",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine-6.jpg",
         "alt": "Close view of the Cuerno Principal with its dark sedimentary cap over pale granite"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Torres_del_Paine_-_Janvier_2010.jpg/1920px-Torres_del_Paine_-_Janvier_2010.jpg",
+        "file": "Torres_del_Paine_-_Janvier_2010.jpg",
         "credit": "Martin St-Amant (S23678)",
         "license": "CC BY-SA 3.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Torres_del_Paine_-_Janvier_2010.jpg",
         "alt": "Wide panorama of the Almirante Nieto massif across windswept Patagonian plains and grassland"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Puma_%28Puma_concolor_concolor%29_female_and_Torres_del_Paine_NP.jpg/1920px-Puma_%28Puma_concolor_concolor%29_female_and_Torres_del_Paine_NP.jpg",
+        "file": "Puma_%28Puma_concolor_concolor%29_female_and_Torres_del_Paine_NP.jpg",
         "credit": "Charles J. Sharp",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Puma_(Puma_concolor_concolor)_female_and_Torres_del_Paine_NP.jpg",
@@ -974,35 +974,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/1_moraine_lake_pano_2019.jpg/1920px-1_moraine_lake_pano_2019.jpg",
+        "file": "1_moraine_lake_pano_2019.jpg",
         "credit": "Chensiyuan",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:1_moraine_lake_pano_2019.jpg",
         "alt": "Sunrise over turquoise Moraine Lake beneath the snow-streaked Valley of the Ten Peaks"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/1_lake_louise_pano_2019.jpg/1920px-1_lake_louise_pano_2019.jpg",
+        "file": "1_lake_louise_pano_2019.jpg",
         "credit": "Chensiyuan",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:1_lake_louise_pano_2019.jpg",
         "alt": "Elevated panorama of Lake Louise and Victoria Glacier seen from the Beehive trail"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Lake_Louise_2018-03_ski.jpg/1920px-Lake_Louise_2018-03_ski.jpg",
+        "file": "Lake_Louise_2018-03_ski.jpg",
         "credit": "Pierre5018",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Lake_Louise_2018-03_ski.jpg",
         "alt": "Snow-covered ski runs winding down forested mountains at Lake Louise in winter"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Banff_National_Park_%28AB%2C_Canada%29%2C_Lake_Minnewanka_--_2022_--_2278.jpg/1920px-Banff_National_Park_%28AB%2C_Canada%29%2C_Lake_Minnewanka_--_2022_--_2278.jpg",
+        "file": "Banff_National_Park_%28AB%2C_Canada%29%2C_Lake_Minnewanka_--_2022_--_2278.jpg",
         "credit": "Dietmar Rabich",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Banff_National_Park_(AB,_Canada),_Lake_Minnewanka_--_2022_--_2278.jpg",
         "alt": "Calm blue Lake Minnewanka stretching between forested ridges and distant rocky peaks"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Banff_National_Park_%28AB%2C_Canada%29%2C_Bankhead%2C_Upper_Bankhead_--_2022_--_2320.jpg/1920px-Banff_National_Park_%28AB%2C_Canada%29%2C_Bankhead%2C_Upper_Bankhead_--_2022_--_2320.jpg",
+        "file": "Banff_National_Park_%28AB%2C_Canada%29%2C_Bankhead%2C_Upper_Bankhead_--_2022_--_2320.jpg",
         "credit": "Dietmar Rabich",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Banff_National_Park_(AB,_Canada),_Bankhead,_Upper_Bankhead_--_2022_--_2320.jpg",
@@ -1041,35 +1041,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Milford_Sound%2C_Mitre_Peak%2C_ships_2016-01-31-2.jpg/1920px-Milford_Sound%2C_Mitre_Peak%2C_ships_2016-01-31-2.jpg",
+        "file": "Milford_Sound%2C_Mitre_Peak%2C_ships_2016-01-31-2.jpg",
         "credit": "Szilas",
         "license": "Public domain",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Milford_Sound,_Mitre_Peak,_ships_2016-01-31-2.jpg",
         "alt": "Mitre Peak towering above the dark calm water of Milford Sound with tour ships below"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Milford_Sound_in_Fiordland_National_Park_12.jpg/1920px-Milford_Sound_in_Fiordland_National_Park_12.jpg",
+        "file": "Milford_Sound_in_Fiordland_National_Park_12.jpg",
         "credit": "Krzysztof Golik",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_12.jpg",
         "alt": "Steep forested cliffs and mist reflected in the still water of Milford Sound fiord"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Milford_Sound_and_Sinbad_Gully_-New_Zealand-9Jan2009.jpg/1920px-Milford_Sound_and_Sinbad_Gully_-New_Zealand-9Jan2009.jpg",
+        "file": "Milford_Sound_and_Sinbad_Gully_-New_Zealand-9Jan2009.jpg",
         "credit": "archiescat",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Milford_Sound_and_Sinbad_Gully_-New_Zealand-9Jan2009.jpg",
         "alt": "Milford Sound with Sinbad Gully cutting between sheer mountains across the fiord shore"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/West_Cape_%26_Newton_River_Fiordland_New_Zealand_Aotearoa.jpg/1920px-West_Cape_%26_Newton_River_Fiordland_New_Zealand_Aotearoa.jpg",
+        "file": "West_Cape_%26_Newton_River_Fiordland_New_Zealand_Aotearoa.jpg",
         "credit": "LawrieM",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:West_Cape_%26_Newton_River_Fiordland_New_Zealand_Aotearoa.jpg",
         "alt": "Remote forested coastline at West Cape where the Newton River meets the Fiordland sea"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Long_Sound_Fiordland_New_Zealand_Aotearoa.jpg/1920px-Long_Sound_Fiordland_New_Zealand_Aotearoa.jpg",
+        "file": "Long_Sound_Fiordland_New_Zealand_Aotearoa.jpg",
         "credit": "LawrieM",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Long_Sound_Fiordland_New_Zealand_Aotearoa.jpg",
@@ -1108,35 +1108,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Kamikochi_panorama_%2852487593347%29.jpg/1920px-Kamikochi_panorama_%2852487593347%29.jpg",
+        "file": "Kamikochi_panorama_%2852487593347%29.jpg",
         "credit": "Raita Futo from Tokyo, Japan",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Kamikochi_panorama_(52487593347).jpg",
         "alt": "Sweeping panorama of the Azusa River valley framed by snow-streaked Hotaka peaks and forest"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/150920_Kappa-bashi_Kamikochi_Japan01n.jpg/1920px-150920_Kappa-bashi_Kamikochi_Japan01n.jpg",
+        "file": "150920_Kappa-bashi_Kamikochi_Japan01n.jpg",
         "credit": "663highland",
         "license": "CC BY 2.5",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:150920_Kappa-bashi_Kamikochi_Japan01n.jpg",
         "alt": "Wooden Kappa-bashi suspension bridge over clear river with Mount Yakedake rising behind"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/150920_View_from_Kamikochi_Imperial_Hotel_Japan03s.jpg/1920px-150920_View_from_Kamikochi_Imperial_Hotel_Japan03s.jpg",
+        "file": "150920_View_from_Kamikochi_Imperial_Hotel_Japan03s.jpg",
         "credit": "663highland",
         "license": "CC BY 2.5",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:150920_View_from_Kamikochi_Imperial_Hotel_Japan03s.jpg",
         "alt": "Jagged Hotaka mountain range above green forest viewed across the Kamikochi valley"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Kamikochi_mountains_%2853620997427%29.jpg/1920px-Kamikochi_mountains_%2853620997427%29.jpg",
+        "file": "Kamikochi_mountains_%2853620997427%29.jpg",
         "credit": "Raita Futo from Tokyo, Japan",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Kamikochi_mountains_(53620997427).jpg",
         "alt": "Steep alpine ridges with lingering snow rising sharply above wooded valley slopes"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/20171028_Kamikochi_1470_%2826943286649%29.jpg/1920px-20171028_Kamikochi_1470_%2826943286649%29.jpg",
+        "file": "20171028_Kamikochi_1470_%2826943286649%29.jpg",
         "credit": "Ray Swi-hymn from Sijhih-Taipei, Taiwan",
         "license": "CC BY-SA 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:20171028_Kamikochi_1470_(26943286649).jpg",
@@ -1175,35 +1175,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Iguazu_Falls_Brazilian_Side_2019.jpg/1920px-Iguazu_Falls_Brazilian_Side_2019.jpg",
+        "file": "Iguazu_Falls_Brazilian_Side_2019.jpg",
         "credit": "Geographer",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Iguazu_Falls_Brazilian_Side_2019.jpg",
         "alt": "Panoramic sweep of multiple tiered waterfalls cascading through green rainforest under a wide sky"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/00_1854_Iguaz%C3%BA-Wasserf%C3%A4lle_-_S%C3%BCdamerika.jpg/1920px-00_1854_Iguaz%C3%BA-Wasserf%C3%A4lle_-_S%C3%BCdamerika.jpg",
+        "file": "00_1854_Iguaz%C3%BA-Wasserf%C3%A4lle_-_S%C3%BCdamerika.jpg",
         "credit": "W. Bulach",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:00_1854_Iguaz%C3%BA-Wasserf%C3%A4lle_-_S%C3%BCdamerika.jpg",
         "alt": "White curtains of water falling over forested cliffs into a misty gorge below"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/J31_200_Mirador_Garganta_del_Diablo.jpg/1920px-J31_200_Mirador_Garganta_del_Diablo.jpg",
+        "file": "J31_200_Mirador_Garganta_del_Diablo.jpg",
         "credit": "Falk2",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:J31_200_Mirador_Garganta_del_Diablo.jpg",
         "alt": "Viewing platform perched at the edge of the Devil's Throat amid rising spray"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Iguazu_Falls_Salto_Rivadavia_2019.jpg/1920px-Iguazu_Falls_Salto_Rivadavia_2019.jpg",
+        "file": "Iguazu_Falls_Salto_Rivadavia_2019.jpg",
         "credit": "Alex98",
         "license": "CC BY 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Iguazu_Falls_Salto_Rivadavia_2019.jpg",
         "alt": "Salto Rivadavia waterfall pouring through dense jungle seen from a forest trail"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Cataratas_del_Iguaz%C3%BA_%2CArgentina.jpg/1920px-Cataratas_del_Iguaz%C3%BA_%2CArgentina.jpg",
+        "file": "Cataratas_del_Iguaz%C3%BA_%2CArgentina.jpg",
         "credit": "EduWiki",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Cataratas_del_Iguaz%C3%BA_,Argentina.jpg",
@@ -1242,35 +1242,35 @@ export const destinations = [
     "heroIndex": 0,
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/004_Sunrise_at_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/1920px-004_Sunrise_at_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+        "file": "004_Sunrise_at_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
         "credit": "Giles Laurent",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:004_Sunrise_at_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
         "alt": "Panoramic golden sunrise over the wide flat grassland plains of the Serengeti"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Oasis_in_the_Serengeti.jpg/1920px-Oasis_in_the_Serengeti.jpg",
+        "file": "Oasis_in_the_Serengeti.jpg",
         "credit": "Eric Kilby",
         "license": "CC BY-SA 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Oasis_in_the_Serengeti.jpg",
         "alt": "Green oasis of trees and water breaking the dry open Serengeti grassland"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Serengeti_Landscape_with_dust_and_tees.jpg/1920px-Serengeti_Landscape_with_dust_and_tees.jpg",
+        "file": "Serengeti_Landscape_with_dust_and_tees.jpg",
         "credit": "Maximilian Staub",
         "license": "CC BY 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Serengeti_Landscape_with_dust_and_tees.jpg",
         "alt": "Dust rising over scattered acacia trees across the dry Serengeti savanna"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/002_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/1920px-002_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+        "file": "002_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
         "credit": "Giles Laurent",
         "license": "CC BY-SA 4.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:002_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
         "alt": "Wild male lion scanning the horizon across the open Serengeti grassland"
       },
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Serengeti_landscape_%283%29_%2828598498376%29.jpg/1920px-Serengeti_landscape_%283%29_%2828598498376%29.jpg",
+        "file": "Serengeti_landscape_%283%29_%2828598498376%29.jpg",
         "credit": "Richard Mortel from Riyadh, Saudi Arabia",
         "license": "CC BY 2.0",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Serengeti_landscape_(3)_(28598498376).jpg",

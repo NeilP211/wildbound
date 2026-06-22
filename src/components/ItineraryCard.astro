@@ -1,6 +1,6 @@
 ---
 import { withBase } from "../lib/site.js";
-import { commonsResize, srcSet } from "../lib/img.js";
+import { fileUrl, srcSet } from "../lib/img.js";
 import { getDestination } from "../data/destinations.js";
 
 const { itin } = Astro.props;
@@ -13,8 +13,8 @@ const href = withBase(`/itineraries/${itin.id}`);
   <div class="card-media itin-card__media">
     {hero && (
       <img
-        src={commonsResize(hero.url, 900)}
-        srcset={srcSet(hero.url, [400, 600, 900, 1200])}
+        src={fileUrl(hero.file, 900)}
+        srcset={srcSet(hero.file, [400, 600, 900, 1200])}
         sizes="(min-width: 900px) 33vw, 100vw"
         alt={hero.alt}
         width="900"

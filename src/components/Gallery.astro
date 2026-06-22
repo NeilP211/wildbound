@@ -1,5 +1,5 @@
 ---
-import { commonsResize, srcSet } from "../lib/img.js";
+import { fileUrl, srcSet } from "../lib/img.js";
 
 // `images` here is the supporting set (hero is shown separately on the page).
 const { images, name } = Astro.props;
@@ -13,7 +13,7 @@ const { images, name } = Astro.props;
         type="button"
         data-gallery-item
         data-index={i}
-        data-full={commonsResize(im.url, 1600)}
+        data-full={fileUrl(im.file, 1600)}
         data-alt={im.alt}
         data-credit={im.credit}
         data-license={im.license}
@@ -21,8 +21,8 @@ const { images, name } = Astro.props;
         aria-label={`Open photo: ${im.alt}`}
       >
         <img
-          src={commonsResize(im.url, 768)}
-          srcset={srcSet(im.url, [400, 600, 900, 1200])}
+          src={fileUrl(im.file, 768)}
+          srcset={srcSet(im.file, [400, 600, 900, 1200])}
           sizes="(min-width: 760px) 45vw, 100vw"
           alt={im.alt}
           width="900"

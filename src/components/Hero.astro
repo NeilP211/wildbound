@@ -1,5 +1,5 @@
 ---
-import { commonsResize, srcSet } from "../lib/img.js";
+import { fileUrl, srcSet } from "../lib/img.js";
 
 const {
   image,
@@ -16,7 +16,7 @@ const {
 <section class="hero">
   <div class="hero__media kenburns" data-parallax>
     <img
-      src={commonsResize(image, 1600)}
+      src={fileUrl(image, 1600)}
       srcset={srcSet(image, [768, 1200, 1600, 2000])}
       sizes="100vw"
       alt={alt}

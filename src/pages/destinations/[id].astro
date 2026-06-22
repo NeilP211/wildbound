@@ -5,7 +5,7 @@ import BookingButtons from "../../components/BookingButtons.astro";
 import DestinationCard from "../../components/DestinationCard.astro";
 import { destinations, getByRegion } from "../../data/destinations.js";
 import { withBase } from "../../lib/site.js";
-import { commonsResize, srcSet } from "../../lib/img.js";
+import { fileUrl, srcSet } from "../../lib/img.js";
 
 export function getStaticPaths() {
   return destinations.map((dest) => ({ params: { id: dest.id }, props: { dest } }));
@@ -18,14 +18,14 @@ const regionMore = getByRegion(dest.region).filter((d) => d.id !== dest.id).slic
 const regionAnchor = withBase(`/#region-${dest.region.toLowerCase().replace(/\s+/g, "-")}`);
 ---
 
-<Base title={dest.name} description={dest.blurb} image={commonsResize(hero.url, 1200)} solidNav={false}>
+<Base title={dest.name} description={dest.blurb} image={fileUrl(hero.file, 1200)} solidNav={false}>
   <article class="detail">
     <!-- Hero -->
     <header class="detail-hero">
       <div class="detail-hero__media">
         <img
-          src={commonsResize(hero.url, 1600)}
-          srcset={srcSet(hero.url, [768, 1200, 1600, 2000])}
+          src={fileUrl(hero.file, 1600)}
+          srcset={srcSet(hero.file, [768, 1200, 1600, 2000])}
           sizes="100vw"
           alt={hero.alt}
           width="2000"

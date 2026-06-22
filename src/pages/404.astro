@@ -4,12 +4,12 @@ import { withBase } from "../lib/site.js";
 import { destinations } from "../data/destinations.js";
 // A real photo behind the 404, picked deterministically (no Math.random at build).
 const pick = destinations[7].images[0];
-import { commonsResize } from "../lib/img.js";
+import { fileUrl, srcSet } from "../lib/img.js";
 ---
 
 <Base title="Lost in the wild" solidNav={false}>
   <section class="nf">
-    <div class="nf__media"><img src={commonsResize(pick.url, 1600)} alt={pick.alt} /></div>
+    <div class="nf__media"><img src={fileUrl(pick.file, 1600)} srcset={srcSet(pick.file, [768, 1200, 1600])} sizes="100vw" alt={pick.alt} /></div>
     <div class="nf__scrim"></div>
     <div class="wrap nf__inner">
       <p class="eyebrow nf__eyebrow">Error 404</p>
